@@ -1,0 +1,14 @@
+[
+{"slot":"v456","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v457","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v458","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v459","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v460","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v461","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v462","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v463","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v464","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v465","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v466","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v467","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

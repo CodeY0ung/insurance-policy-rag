@@ -1,0 +1,20 @@
+[
+{"slot":"v001","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v002","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v003","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v004","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v005","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v006","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v012","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v014","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v016","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v017","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v018","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v019","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v020","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v021","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v022","answerable":false,"standalone":true,"unambiguous":false,"natural":true,"alternates":[],"verdict":"revise","problem":"질문에 치료 원인이 없는데 1년 미만 감액은 치아관련 질병이 직접 원인인 경우에만 적용되어(재해는 감액 단서 대상이 아님) 답이 갈리며, evidence에는 이 조건이 빠져 있다."},
+{"slot":"v023","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":true},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v024","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v025","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

@@ -1,0 +1,20 @@
+[
+{"slot":"v186","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v187","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v190","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v191","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v194","answerable":false,"standalone":true,"unambiguous":false,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"revise","problem":"연간 한도는 계약해당일 기준(크라운치료 완료일 산정)인데 evidence에 이 정의가 없고, 질문의 '올해'는 두 계약연도에 걸칠 수 있어 4개 모두 지급될 가능성이 있으므로 답이 하나로 정해지지 않는다."},
+{"slot":"v195","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v197","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v198","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v199","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v202","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v203","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v204","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v206","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v207","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v208","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v209","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v211","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"'청약일부터 5년이 지나는 동안'은 제19조에 따른 특약 해지가 없는 경우를 뜻한다는 제6항(및 부활 시 부활 청약일을 기준으로 하는 제7항)의 조건이 evidence에서 빠졌다."},
+{"slot":"v212","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

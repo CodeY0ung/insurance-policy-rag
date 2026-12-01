@@ -1,0 +1,20 @@
+[
+{"slot":"v103","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v104","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v105","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v107","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v108","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v109","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v110","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v111","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v112","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v113","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"revise","problem":"evidence에 제31조 제2항의 단서(보험금 지급사유를 고의로 발생시킨 보험수익자가 일부 보험수익자인 경우, 그에게 지급하지 않은 보험금에 해당하는 해약환급금을 계약자에게 지급)가 빠져 있어 예외까지 답할 수 없습니다."},
+{"slot":"v114","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v115","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v116","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v117","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v118","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v119","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v120","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v121","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

@@ -1,5 +1,6 @@
 .env
 .venv/
+.venv-gpu/
 .venvs/
 __pycache__/
 node_modules/
@@ -20,5 +21,8 @@ lab/parser_showdown.html
 submission_template.json
 sample_submission.json
 submission*.json
-submit_check.html
+submit_check*.html
 rag_baseline.zip
+
+# 튜닝 캐시 (다시 만들 수 있음)
+contest/cache/

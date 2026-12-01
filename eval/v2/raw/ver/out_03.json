@@ -1,0 +1,20 @@
+[
+{"slot":"v044","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v046","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v047","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v049","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v050","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v052","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":false}],"verdict":"revise","problem":"치료 시기 요건의 예외(제4조 ⑳: 치과의사와의 치료일정 협의로 보험기간 만료 후 이어진 치료는 만료 후 180일 이내까지 지급, 제1호~제5호 적용)가 evidence에 빠져 있다."},
+{"slot":"v053","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v054","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v055","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v056","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v057","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v058","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v059","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v060","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v062","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"revise","problem":"evidence가 문장 중간부터 시작해 지급 요건인 '피보험자가 각 치아치료 보장개시일 이후'에 진단을 받아야 한다는 조건이 빠져 있다."},
+{"slot":"v063","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v064","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"evidence에 '보험금을 지급하지 않는다'는 제5조 본문이 없어 첫 질문의 결론은 단서 조항에서 추론해야만 알 수 있다."},
+{"slot":"v065","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

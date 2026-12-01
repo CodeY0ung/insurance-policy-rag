@@ -1,0 +1,20 @@
+[
+{"slot":"v418","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"revise","problem":"evidence가 '위 4)에 따라'라고만 하고 4)(5년 이상 한시 장해) 내용이 빠져 있어, evidence만으로는 이 악화 규정이 질문의 한시 장해에 적용되는지 확인할 수 없으므로 4)를 근거에 포함해야 한다."},
+{"slot":"v419","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v420","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v421","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v422","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v423","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v424","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v425","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v426","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v427","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v428","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v429","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v430","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v431","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v432","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v433","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v434","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v435","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""}
+]

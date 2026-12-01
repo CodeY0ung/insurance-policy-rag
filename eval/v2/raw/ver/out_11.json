@@ -1,0 +1,20 @@
+[
+{"slot":"v213","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v214","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v215","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v216","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v218","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"revise","problem":"evidence가 '받지 않은 경우('에서 끊겨 '이 특약은 소멸되지 않습니다'라는 결론이 빠져 있다."},
+{"slot":"v219","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v220","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v221","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v223","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v224","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v225","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v226","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v227","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v229","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v230","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v231","answerable":true,"standalone":true,"unambiguous":false,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"revise","problem":"특약 이름이 없는데 크라운 지급률이 크라운치료보장특약은 1%, 주계약은 2%로 계약에 따라 답이 다르다."},
+{"slot":"v232","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v233","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":false}],"verdict":"pass","problem":""}
+]

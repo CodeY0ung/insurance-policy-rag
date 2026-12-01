@@ -1,0 +1,203 @@
+{
+ "variant": "baseline",
+ "set": "customer",
+ "report": {
+  "all": {
+   "n": 14,
+   "mrr@5": 0.26904761904761904,
+   "hit@1": 0.07142857142857142,
+   "hit@5": 0.7142857142857143
+  },
+  "rider_unspecified": {
+   "n": 14,
+   "mrr@5": 0.26904761904761904,
+   "hit@1": 0.07142857142857142,
+   "hit@5": 0.7142857142857143
+  }
+ },
+ "chunks": 772,
+ "items": [
+  {
+   "id": "u02",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p090-01",
+    "p180-02",
+    "p134-00",
+    "p168-01",
+    "p174-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "u05",
+   "answer_rank_exact": 401,
+   "top5": [
+    "p060-01",
+    "p189-02",
+    "p059-01",
+    "p166-00",
+    "p063-01"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "u06",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p093-00",
+    "p044-00",
+    "p126-00",
+    "p080-01",
+    "p088-00"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "u09",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p043-01",
+    "p067-00",
+    "p080-02",
+    "p080-01",
+    "p041-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "u11",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p044-00",
+    "p041-00",
+    "p093-00",
+    "p048-01",
+    "p080-01"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "u12",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p175-00",
+    "p210-02",
+    "p068-01",
+    "p140-02",
+    "p107-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "u13",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p095-01",
+    "p129-00",
+    "p048-01",
+    "p128-00",
+    "p044-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "u14",
+   "answer_rank_exact": 62,
+   "top5": [
+    "p080-02",
+    "p129-00",
+    "p048-01",
+    "p044-00",
+    "p040-01"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "u16",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p059-00",
+    "p053-02",
+    "p132-01",
+    "p099-01",
+    "p023-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "u17",
+   "answer_rank_exact": 47,
+   "top5": [
+    "p112-02",
+    "p145-01",
+    "p080-01",
+    "p066-01",
+    "p020-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "u18",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p168-01",
+    "p134-00",
+    "p056-01",
+    "p067-00",
+    "p066-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "u20",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p208-01",
+    "p100-00",
+    "p080-02",
+    "p045-00",
+    "p067-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "u21",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p040-00",
+    "p041-01",
+    "p066-00",
+    "p079-01",
+    "p066-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "u22",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p210-00",
+    "p166-00",
+    "p092-01",
+    "p159-00",
+    "p161-01"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  }
+ ]
+}

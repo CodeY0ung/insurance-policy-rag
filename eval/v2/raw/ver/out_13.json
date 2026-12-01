@@ -1,0 +1,20 @@
+[
+{"slot":"v259","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"evidence에는 대습상속(제1001조)만 있고, 같은 경우 먼저 사망한 자녀의 배우자가 공동상속인 또는 단독상속인이 된다는 제1003조 제2항이 빠져 상속이 어떻게 되는지 완전히 답할 수 없다."},
+{"slot":"v260","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v261","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v262","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v263","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v264","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v266","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v267","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v268","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v269","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"revise","problem":"자동 갱신 여부를 묻는데, 제2항에도 불구하고 갱신할 수 없는 제5항의 예외(최종 갱신 만료, 특약 소멸, 주계약 비갱신 통지)가 evidence에 빠져 있다."},
+{"slot":"v270","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":true},{"alt":"A2","answers":true},{"alt":"A3","answers":true}],"verdict":"pass","problem":""},
+{"slot":"v273","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v274","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v275","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false},{"alt":"A3","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v277","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"pass","problem":""},
+{"slot":"v278","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v280","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false},{"alt":"A2","answers":false}],"verdict":"revise","problem":"거절하지 않는다는 규정은 제3항에 따른 부활에 한정되는데, evidence에는 제3항의 적용 요건(주계약 납입완료·면제 또는 소멸, 해약환급금 미수령, 3년 이내)이 없어 어떤 경우의 답인지 알 수 없다."},
+{"slot":"v281","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[{"alt":"A1","answers":false}],"verdict":"revise","problem":"evidence가 '이 때'로 시작해 제3항에 따른 해지특약 부활이라는 적용 범위와 그 요건이 빠져 있어 evidence만으로는 어떤 부활에 대한 답인지 확인할 수 없다."}
+]

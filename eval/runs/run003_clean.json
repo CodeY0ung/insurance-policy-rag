@@ -1,0 +1,3095 @@
+{
+ "variant": "clean",
+ "set": "dev",
+ "report": {
+  "all": {
+   "n": 236,
+   "mrr@5": 0.673446327683616,
+   "hit@1": 0.5847457627118644,
+   "hit@5": 0.826271186440678
+  },
+  "rider_specified": {
+   "n": 49,
+   "mrr@5": 0.47993197278911565,
+   "hit@1": 0.3673469387755102,
+   "hit@5": 0.7142857142857143
+  },
+  "rider_unspecified": {
+   "n": 187,
+   "mrr@5": 0.7241532976827094,
+   "hit@1": 0.6417112299465241,
+   "hit@5": 0.8556149732620321
+  }
+ },
+ "chunks": 709,
+ "items": [
+  {
+   "id": "v001",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p003-02",
+    "p003-01",
+    "p175-02",
+    "p141-01",
+    "p069-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v002",
+   "answer_rank_exact": 85,
+   "top5": [
+    "p146-02",
+    "p182-00",
+    "p022-01",
+    "p114-00",
+    "p054-02"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v003",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p003-02",
+    "p004-00",
+    "p003-00",
+    "p005-00",
+    "p003-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v012",
+   "answer_rank_exact": 66,
+   "top5": [
+    "p212-00",
+    "p178-00",
+    "p196-01",
+    "p211-02",
+    "p226-00"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v016",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p078-01",
+    "p016-01",
+    "p123-00",
+    "p126-01",
+    "p126-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v023",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p156-00",
+    "p157-00",
+    "p179-01",
+    "p156-02",
+    "p090-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v024",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p112-03",
+    "p111-01",
+    "p093-00",
+    "p090-00",
+    "p093-02"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v025",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p021-00",
+    "p048-01",
+    "p112-02",
+    "p129-00",
+    "p096-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v027",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p059-00",
+    "p022-01",
+    "p053-02",
+    "p059-01",
+    "p166-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v028",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p057-00",
+    "p057-01",
+    "p022-00",
+    "p056-02",
+    "p058-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v029",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p023-00",
+    "p098-00",
+    "p052-01",
+    "p165-00",
+    "p023-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v030",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p059-00",
+    "p053-02",
+    "p166-02",
+    "p023-01",
+    "p023-00"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v031",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p068-01",
+    "p062-00",
+    "p107-01",
+    "p140-02",
+    "p175-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v032",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p063-01",
+    "p109-00",
+    "p142-00",
+    "p176-01",
+    "p177-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v034",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p026-01",
+    "p026-00",
+    "p189-02",
+    "p095-01",
+    "p190-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v035",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p052-00",
+    "p032-01",
+    "p028-00",
+    "p060-01",
+    "p127-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v036",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p032-01",
+    "p043-00",
+    "p028-01",
+    "p060-01",
+    "p048-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v037",
+   "answer_rank_exact": 25,
+   "top5": [
+    "p189-02",
+    "p049-00",
+    "p190-00",
+    "p189-01",
+    "p048-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v038",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p167-02",
+    "p055-02",
+    "p030-01",
+    "p100-01",
+    "p101-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v039",
+   "answer_rank_exact": 25,
+   "top5": [
+    "p103-01",
+    "p136-01",
+    "p170-02",
+    "p171-00",
+    "p062-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v042",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p034-01",
+    "p153-01",
+    "p176-02",
+    "p087-00",
+    "p153-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v044",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p035-01",
+    "p041-01",
+    "p066-01",
+    "p080-01",
+    "p017-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v049",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p039-01",
+    "p017-00",
+    "p041-00",
+    "p079-01",
+    "p044-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v050",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p040-00",
+    "p039-01",
+    "p041-01",
+    "p066-01",
+    "p079-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v053",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p017-01",
+    "p041-01",
+    "p079-01",
+    "p066-01",
+    "p080-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v054",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p080-00",
+    "p041-02",
+    "p144-02",
+    "p091-00",
+    "p124-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v055",
+   "answer_rank_exact": 91,
+   "top5": [
+    "p045-01",
+    "p040-02",
+    "p128-00",
+    "p041-00",
+    "p043-01"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v056",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p158-00",
+    "p042-00",
+    "p091-01",
+    "p124-01",
+    "p125-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v057",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p265-01",
+    "p158-00",
+    "p091-01",
+    "p125-00",
+    "p080-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v058",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p043-01",
+    "p041-00",
+    "p048-01",
+    "p078-02",
+    "p017-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v059",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p092-02",
+    "p157-02",
+    "p210-00",
+    "p091-00",
+    "p180-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v063",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p127-01",
+    "p161-01",
+    "p095-00",
+    "p060-01",
+    "p072-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v069",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p049-01",
+    "p113-02",
+    "p048-02",
+    "p049-00",
+    "p159-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v070",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p081-01",
+    "p181-01",
+    "p113-01",
+    "p048-02",
+    "p049-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v071",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p164-00",
+    "p051-00",
+    "p097-00",
+    "p130-00",
+    "p129-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v074",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p165-01",
+    "p131-00",
+    "p052-02",
+    "p098-01",
+    "p023-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v075",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p098-00",
+    "p165-00",
+    "p052-01",
+    "p055-02",
+    "p167-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v077",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p165-01",
+    "p131-00",
+    "p052-02",
+    "p053-00",
+    "p053-02"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v081",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p056-00",
+    "p101-00",
+    "p134-00",
+    "p100-02",
+    "p133-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v082",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p056-01",
+    "p210-02",
+    "p168-01",
+    "p212-00",
+    "p166-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v083",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p057-02",
+    "p032-01",
+    "p023-01",
+    "p086-01",
+    "p152-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v084",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p056-02",
+    "p058-01",
+    "p057-01",
+    "p057-00",
+    "p022-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v085",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p058-00",
+    "p022-00",
+    "p022-01",
+    "p139-02",
+    "p108-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v091",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p062-00",
+    "p103-01",
+    "p136-01",
+    "p171-00",
+    "p170-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v092",
+   "answer_rank_exact": 162,
+   "top5": [
+    "p060-01",
+    "p238-00",
+    "p189-01",
+    "p052-00",
+    "p189-02"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v093",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p170-02",
+    "p103-01",
+    "p136-01",
+    "p062-00",
+    "p171-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v094",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p171-00",
+    "p137-00",
+    "p103-01",
+    "p136-01",
+    "p062-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v096",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p181-01",
+    "p113-01",
+    "p146-00",
+    "p146-01",
+    "p081-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v097",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p105-01",
+    "p064-01",
+    "p138-01",
+    "p226-02",
+    "p064-02"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v098",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p068-00",
+    "p067-01",
+    "p065-01",
+    "p134-00",
+    "p101-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v103",
+   "answer_rank_exact": 18,
+   "top5": [
+    "p022-01",
+    "p103-01",
+    "p136-01",
+    "p059-02",
+    "p104-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v104",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p068-00",
+    "p067-02",
+    "p107-01",
+    "p140-02",
+    "p175-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v105",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p210-01",
+    "p103-01",
+    "p136-01",
+    "p062-00",
+    "p022-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v111",
+   "answer_rank_exact": 20,
+   "top5": [
+    "p165-01",
+    "p131-00",
+    "p114-00",
+    "p146-02",
+    "p182-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v112",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p072-00",
+    "p026-00",
+    "p081-01",
+    "p146-02",
+    "p131-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v115",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p142-00",
+    "p176-01",
+    "p068-00",
+    "p110-00",
+    "p072-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v116",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p052-00",
+    "p025-01",
+    "p073-01",
+    "p212-00",
+    "p073-02"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v118",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p075-00",
+    "p007-01",
+    "p087-00",
+    "p121-00",
+    "p153-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v119",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p075-01",
+    "p099-00",
+    "p167-00",
+    "p132-02",
+    "p051-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v120",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p076-00",
+    "p167-00",
+    "p132-02",
+    "p208-00",
+    "p099-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v121",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p060-01",
+    "p076-01",
+    "p113-02",
+    "p127-01",
+    "p023-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v122",
+   "answer_rank_exact": 45,
+   "top5": [
+    "p060-02",
+    "p166-00",
+    "p181-01",
+    "p081-01",
+    "p054-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v125",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p179-03",
+    "p079-02",
+    "p104-02",
+    "p111-04",
+    "p138-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v127",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p080-00",
+    "p091-00",
+    "p124-00",
+    "p145-00",
+    "p041-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v128",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p126-00",
+    "p080-02",
+    "p044-00",
+    "p125-02",
+    "p145-02"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v129",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p045-00",
+    "p126-01",
+    "p146-00",
+    "p121-01",
+    "p016-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v130",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p146-00",
+    "p181-00",
+    "p113-00",
+    "p081-00",
+    "p094-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v131",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p114-00",
+    "p182-00",
+    "p146-02",
+    "p081-01",
+    "p146-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v133",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p152-00",
+    "p122-00",
+    "p085-00",
+    "p171-00",
+    "p020-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v134",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p034-02",
+    "p145-01",
+    "p080-01",
+    "p112-02",
+    "p121-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v135",
+   "answer_rank_exact": 93,
+   "top5": [
+    "p112-02",
+    "p166-00",
+    "p111-02",
+    "p099-00",
+    "p111-03"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v140",
+   "answer_rank_exact": null,
+   "top5": [
+    "p089-02",
+    "p093-00",
+    "p155-03",
+    "p111-02",
+    "p111-01"
+   ],
+   "rank": null,
+   "failure_stage": "청킹"
+  },
+  {
+   "id": "v141",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p093-00",
+    "p159-01",
+    "p155-02",
+    "p089-01",
+    "p111-02"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v142",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p144-02",
+    "p091-00",
+    "p180-00",
+    "p145-00",
+    "p124-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v143",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p112-01",
+    "p157-02",
+    "p180-01",
+    "p091-00",
+    "p140-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v146",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p092-00",
+    "p124-02",
+    "p158-01",
+    "p125-00",
+    "p042-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v147",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p113-02",
+    "p125-01",
+    "p043-00",
+    "p092-02",
+    "p060-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v148",
+   "answer_rank_exact": 11,
+   "top5": [
+    "p111-03",
+    "p157-00",
+    "p090-01",
+    "p094-00",
+    "p159-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v149",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p093-02",
+    "p112-03",
+    "p111-01",
+    "p180-02",
+    "p094-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v150",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p094-00",
+    "p111-03",
+    "p090-01",
+    "p157-00",
+    "p179-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v151",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p094-01",
+    "p045-01",
+    "p087-01",
+    "p107-00",
+    "p112-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v152",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p161-01",
+    "p095-00",
+    "p047-00",
+    "p095-01",
+    "p094-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v157",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p165-01",
+    "p052-02",
+    "p131-00",
+    "p071-00",
+    "p072-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v158",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p052-00",
+    "p098-01",
+    "p023-00",
+    "p053-00",
+    "p052-01"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v159",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p131-01",
+    "p165-02",
+    "p166-02",
+    "p098-01",
+    "p099-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v162",
+   "answer_rank_exact": 16,
+   "top5": [
+    "p167-02",
+    "p094-01",
+    "p107-00",
+    "p055-02",
+    "p094-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v163",
+   "answer_rank_exact": 8,
+   "top5": [
+    "p056-01",
+    "p210-02",
+    "p168-01",
+    "p107-00",
+    "p166-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v169",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p103-01",
+    "p136-01",
+    "p103-02",
+    "p136-02",
+    "p170-02"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v170",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p212-00",
+    "p171-02",
+    "p137-01",
+    "p107-00",
+    "p226-00"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v171",
+   "answer_rank_exact": 12,
+   "top5": [
+    "p094-01",
+    "p107-00",
+    "p112-02",
+    "p167-00",
+    "p132-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v172",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p226-02",
+    "p172-01",
+    "p191-00",
+    "p105-00",
+    "p094-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v173",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p138-00",
+    "p094-01",
+    "p105-00",
+    "p104-02",
+    "p172-01"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v179",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p107-00",
+    "p171-00",
+    "p226-01",
+    "p109-00",
+    "p136-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v180",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p107-00",
+    "p176-02",
+    "p109-01",
+    "p142-01",
+    "p123-01"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v182",
+   "answer_rank_exact": 377,
+   "top5": [
+    "p167-00",
+    "p107-00",
+    "p132-02",
+    "p099-02",
+    "p094-01"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v186",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p112-02",
+    "p093-00",
+    "p090-00",
+    "p094-01",
+    "p111-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v187",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p181-01",
+    "p113-01",
+    "p146-01",
+    "p081-01",
+    "p049-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v195",
+   "answer_rank_exact": 27,
+   "top5": [
+    "p045-00",
+    "p127-00",
+    "p126-02",
+    "p123-00",
+    "p126-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v197",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p126-00",
+    "p123-00",
+    "p044-00",
+    "p145-01",
+    "p078-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v198",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p125-02",
+    "p043-00",
+    "p092-02",
+    "p125-01",
+    "p092-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v199",
+   "answer_rank_exact": null,
+   "top5": [
+    "p126-00",
+    "p040-01",
+    "p123-00",
+    "p080-02",
+    "p145-02"
+   ],
+   "rank": null,
+   "failure_stage": "청킹"
+  },
+  {
+   "id": "v206",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p165-01",
+    "p131-00",
+    "p052-02",
+    "p098-00",
+    "p072-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v207",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p131-02",
+    "p053-01",
+    "p099-00",
+    "p207-01",
+    "p032-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v214",
+   "answer_rank_exact": 79,
+   "top5": [
+    "p146-00",
+    "p018-02",
+    "p228-02",
+    "p081-00",
+    "p045-00"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v215",
+   "answer_rank_exact": 11,
+   "top5": [
+    "p127-01",
+    "p095-00",
+    "p049-01",
+    "p060-02",
+    "p055-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v219",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p103-01",
+    "p136-01",
+    "p171-00",
+    "p170-02",
+    "p137-00"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v220",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p045-00",
+    "p125-02",
+    "p123-00",
+    "p126-01",
+    "p144-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v221",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p227-00",
+    "p105-01",
+    "p064-01",
+    "p173-00",
+    "p065-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v224",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p142-00",
+    "p176-01",
+    "p140-01",
+    "p174-02",
+    "p109-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v225",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p175-00",
+    "p107-01",
+    "p140-02",
+    "p109-00",
+    "p068-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v229",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p166-00",
+    "p107-00",
+    "p212-00",
+    "p168-01",
+    "p132-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v230",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p180-01",
+    "p112-01",
+    "p091-00",
+    "p145-00",
+    "p144-02"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v232",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p080-02",
+    "p044-00",
+    "p126-00",
+    "p123-00",
+    "p125-02"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v233",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p126-00",
+    "p044-00",
+    "p080-02",
+    "p040-01",
+    "p044-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v234",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p146-00",
+    "p081-00",
+    "p045-00",
+    "p121-01",
+    "p081-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v236",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p181-01",
+    "p113-01",
+    "p146-01",
+    "p081-01",
+    "p054-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v240",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p179-02",
+    "p154-00",
+    "p160-00",
+    "p179-01",
+    "p180-02"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v243",
+   "answer_rank_exact": null,
+   "top5": [
+    "p156-00",
+    "p179-01",
+    "p157-00",
+    "p155-02",
+    "p179-02"
+   ],
+   "rank": null,
+   "failure_stage": "청킹"
+  },
+  {
+   "id": "v245",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p156-01",
+    "p156-00",
+    "p155-02",
+    "p089-01",
+    "p159-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v246",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p156-00",
+    "p160-01",
+    "p157-00",
+    "p179-01",
+    "p159-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v247",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p157-00",
+    "p160-01",
+    "p179-01",
+    "p156-00",
+    "p159-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v251",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p157-00",
+    "p160-01",
+    "p159-01",
+    "p179-01",
+    "p156-02"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v252",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p157-00",
+    "p160-01",
+    "p179-01",
+    "p154-00",
+    "p043-01"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v253",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p160-01",
+    "p157-00",
+    "p179-01",
+    "p179-02",
+    "p094-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v258",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p156-00",
+    "p097-00",
+    "p160-01",
+    "p130-01",
+    "p180-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v260",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p165-00",
+    "p052-01",
+    "p098-00",
+    "p160-01",
+    "p130-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v261",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p098-01",
+    "p165-01",
+    "p052-01",
+    "p131-00",
+    "p165-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v262",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p131-02",
+    "p166-00",
+    "p099-00",
+    "p167-02",
+    "p098-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v263",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p099-01",
+    "p156-00",
+    "p099-02",
+    "p167-00",
+    "p132-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v264",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p167-02",
+    "p153-01",
+    "p180-02",
+    "p055-02",
+    "p174-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v266",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p056-01",
+    "p168-01",
+    "p210-02",
+    "p210-01",
+    "p166-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v270",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p104-02",
+    "p179-03",
+    "p138-00",
+    "p105-00",
+    "p111-04"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v273",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p173-01",
+    "p106-00",
+    "p139-00",
+    "p156-00",
+    "p153-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v274",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p173-00",
+    "p105-01",
+    "p138-01",
+    "p156-00",
+    "p160-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v284",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p156-00",
+    "p156-02",
+    "p159-01",
+    "p180-02",
+    "p179-02"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v285",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p044-01",
+    "p080-03",
+    "p034-02",
+    "p160-00",
+    "p093-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v286",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p179-02",
+    "p094-00",
+    "p090-01",
+    "p160-01",
+    "p181-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v287",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p181-01",
+    "p113-01",
+    "p146-01",
+    "p160-01",
+    "p081-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v297",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p191-00",
+    "p105-01",
+    "p226-02",
+    "p138-01",
+    "p172-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v304",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p201-02",
+    "p201-01",
+    "p201-00",
+    "p203-00",
+    "p203-01"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v305",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p201-00",
+    "p200-02",
+    "p200-01",
+    "p195-01",
+    "p203-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v306",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p201-02",
+    "p203-00",
+    "p202-01",
+    "p201-01",
+    "p201-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v307",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p201-00",
+    "p253-01",
+    "p201-01",
+    "p199-02",
+    "p200-01"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v308",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p202-00",
+    "p202-02",
+    "p202-01",
+    "p203-00",
+    "p202-03"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v309",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p202-01",
+    "p203-00",
+    "p202-00",
+    "p203-01",
+    "p202-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v310",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p203-00",
+    "p201-00",
+    "p203-01",
+    "p201-02",
+    "p202-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v314",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p207-00",
+    "p208-02",
+    "p166-00",
+    "p212-02",
+    "p209-00"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v315",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p265-01",
+    "p212-02",
+    "p209-00",
+    "p158-00",
+    "p166-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v316",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p208-01",
+    "p208-00",
+    "p098-02",
+    "p062-00",
+    "p103-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v317",
+   "answer_rank_exact": 34,
+   "top5": [
+    "p210-01",
+    "p210-02",
+    "p209-02",
+    "p165-01",
+    "p131-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v318",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p210-00",
+    "p092-01",
+    "p037-00",
+    "p263-03",
+    "p211-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v319",
+   "answer_rank_exact": 6,
+   "top5": [
+    "p207-00",
+    "p207-01",
+    "p037-00",
+    "p043-02",
+    "p166-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v320",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p211-01",
+    "p207-00",
+    "p208-02",
+    "p210-00",
+    "p207-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v321",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p211-00",
+    "p098-02",
+    "p107-00",
+    "p168-01",
+    "p133-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v324",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p212-02",
+    "p207-00",
+    "p212-00",
+    "p211-00",
+    "p098-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v325",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p226-02",
+    "p064-02",
+    "p172-01",
+    "p064-01",
+    "p105-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v329",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p207-00",
+    "p211-01",
+    "p210-00",
+    "p215-00",
+    "p208-02"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v333",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p216-00",
+    "p037-00",
+    "p219-01",
+    "p293-00",
+    "p036-01"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v336",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p224-01",
+    "p224-00",
+    "p223-01",
+    "p225-01",
+    "p159-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v337",
+   "answer_rank_exact": 122,
+   "top5": [
+    "p018-03",
+    "p210-01",
+    "p138-00",
+    "p056-01",
+    "p168-01"
+   ],
+   "rank": null,
+   "failure_stage": "1차 검색"
+  },
+  {
+   "id": "v338",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p225-02",
+    "p045-00",
+    "p062-00",
+    "p103-01",
+    "p136-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v339",
+   "answer_rank_exact": 24,
+   "top5": [
+    "p094-00",
+    "p223-00",
+    "p103-00",
+    "p166-00",
+    "p111-02"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v340",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p227-00",
+    "p227-01",
+    "p135-00",
+    "p102-00",
+    "p063-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v341",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p103-00",
+    "p136-00",
+    "p227-01",
+    "p028-01",
+    "p107-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v344",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p166-00",
+    "p227-02",
+    "p212-00",
+    "p228-01",
+    "p203-01"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v346",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p232-00",
+    "p231-00",
+    "p075-00",
+    "p241-01",
+    "p239-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v350",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p234-02",
+    "p235-00",
+    "p234-01",
+    "p235-01",
+    "p098-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v351",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p236-00",
+    "p235-02",
+    "p235-01",
+    "p236-01",
+    "p235-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v359",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p238-01",
+    "p238-00",
+    "p246-02",
+    "p232-00",
+    "p208-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v360",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p238-00",
+    "p238-01",
+    "p240-01",
+    "p240-00",
+    "p052-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v363",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p240-02",
+    "p237-01",
+    "p107-02",
+    "p237-02",
+    "p232-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v364",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p240-00",
+    "p238-00",
+    "p238-01",
+    "p032-01",
+    "p052-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v368",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p242-01",
+    "p242-02",
+    "p242-00",
+    "p232-01",
+    "p014-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v369",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p242-01",
+    "p242-00",
+    "p242-02",
+    "p107-02",
+    "p232-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v372",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p245-00",
+    "p245-01",
+    "p232-02",
+    "p266-00",
+    "p241-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v373",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p244-01",
+    "p244-00",
+    "p018-03",
+    "p244-02",
+    "p071-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v374",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p244-01",
+    "p244-00",
+    "p244-02",
+    "p243-01",
+    "p243-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v375",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p245-01",
+    "p245-00",
+    "p253-00",
+    "p251-03",
+    "p254-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v376",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p246-00",
+    "p235-00",
+    "p234-01",
+    "p235-01",
+    "p256-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v377",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p246-01",
+    "p057-00",
+    "p246-02",
+    "p238-01",
+    "p247-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v378",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p246-01",
+    "p246-02",
+    "p247-01",
+    "p238-01",
+    "p247-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v381",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p248-01",
+    "p248-00",
+    "p248-02",
+    "p255-02",
+    "p251-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v382",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p248-00",
+    "p248-01",
+    "p248-02",
+    "p235-01",
+    "p251-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v386",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p250-01",
+    "p250-02",
+    "p256-00",
+    "p250-00",
+    "p259-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v387",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p250-00",
+    "p262-00",
+    "p250-02",
+    "p254-00",
+    "p251-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v388",
+   "answer_rank_exact": 5,
+   "top5": [
+    "p253-01",
+    "p201-00",
+    "p201-01",
+    "p253-00",
+    "p251-02"
+   ],
+   "rank": 5,
+   "failure_stage": null
+  },
+  {
+   "id": "v389",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p251-02",
+    "p253-00",
+    "p251-03",
+    "p253-01",
+    "p251-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v390",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p251-00",
+    "p250-02",
+    "p250-01",
+    "p248-00",
+    "p260-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v396",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p255-01",
+    "p255-00",
+    "p233-01",
+    "p234-01",
+    "p255-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v398",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p256-02",
+    "p256-03",
+    "p256-01",
+    "p240-01",
+    "p257-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v400",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p257-02",
+    "p258-00",
+    "p257-01",
+    "p257-00",
+    "p256-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v401",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p257-01",
+    "p257-00",
+    "p258-00",
+    "p257-02",
+    "p236-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v403",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p257-01",
+    "p258-00",
+    "p257-00",
+    "p257-02",
+    "p233-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v407",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p259-02",
+    "p259-01",
+    "p250-01",
+    "p250-02",
+    "p250-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v408",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p250-02",
+    "p259-01",
+    "p251-00",
+    "p259-00",
+    "p250-01"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v409",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p260-01",
+    "p262-00",
+    "p260-00",
+    "p261-03",
+    "p260-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v410",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p261-00",
+    "p260-02",
+    "p261-01",
+    "p261-02",
+    "p260-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v416",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p042-02",
+    "p125-00",
+    "p158-02",
+    "p265-01",
+    "p092-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v419",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p266-03",
+    "p266-02",
+    "p267-02",
+    "p267-00",
+    "p267-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v420",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p266-02",
+    "p267-01",
+    "p267-00",
+    "p267-02",
+    "p125-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v421",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p267-01",
+    "p267-00",
+    "p267-03",
+    "p266-02",
+    "p267-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v422",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p267-01",
+    "p266-01",
+    "p270-00",
+    "p266-02",
+    "p125-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v423",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p267-02",
+    "p266-02",
+    "p092-00",
+    "p266-03",
+    "p268-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v424",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p268-01",
+    "p268-02",
+    "p269-00",
+    "p266-03",
+    "p266-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v425",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p268-02",
+    "p268-01",
+    "p269-00",
+    "p269-01",
+    "p267-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v426",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p269-01",
+    "p272-01",
+    "p268-02",
+    "p268-01",
+    "p269-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v430",
+   "answer_rank_exact": 27,
+   "top5": [
+    "p286-00",
+    "p158-02",
+    "p266-00",
+    "p125-00",
+    "p286-03"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v431",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p272-02",
+    "p272-03",
+    "p088-00",
+    "p279-02",
+    "p271-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v432",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p273-00",
+    "p267-03",
+    "p269-01",
+    "p125-00",
+    "p092-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v433",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p274-01",
+    "p274-02",
+    "p275-01",
+    "p275-00",
+    "p269-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v434",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p275-00",
+    "p266-00",
+    "p274-03",
+    "p276-00",
+    "p279-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v435",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p275-01",
+    "p276-01",
+    "p274-01",
+    "p275-00",
+    "p288-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v436",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p276-01",
+    "p275-01",
+    "p274-01",
+    "p275-00",
+    "p287-02"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v437",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p275-01",
+    "p274-01",
+    "p275-00",
+    "p125-01",
+    "p279-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v438",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p276-01",
+    "p275-01",
+    "p274-01",
+    "p286-02",
+    "p267-03"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v439",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p277-00",
+    "p281-03",
+    "p275-03",
+    "p275-01",
+    "p279-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v440",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p277-00",
+    "p274-02",
+    "p269-01",
+    "p276-02",
+    "p284-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v444",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p279-02",
+    "p282-00",
+    "p266-00",
+    "p278-00",
+    "p092-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v445",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p279-01",
+    "p281-02",
+    "p284-01",
+    "p278-01",
+    "p278-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v446",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p280-02",
+    "p278-02",
+    "p280-01",
+    "p281-00",
+    "p282-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v447",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p281-01",
+    "p281-00",
+    "p278-03",
+    "p280-02",
+    "p280-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v451",
+   "answer_rank_exact": 4,
+   "top5": [
+    "p282-00",
+    "p266-00",
+    "p283-01",
+    "p282-01",
+    "p279-02"
+   ],
+   "rank": 4,
+   "failure_stage": null
+  },
+  {
+   "id": "v452",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p267-02",
+    "p269-01",
+    "p283-01",
+    "p284-02",
+    "p274-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v454",
+   "answer_rank_exact": 3,
+   "top5": [
+    "p282-00",
+    "p284-02",
+    "p284-00",
+    "p279-02",
+    "p278-00"
+   ],
+   "rank": 3,
+   "failure_stage": null
+  },
+  {
+   "id": "v455",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p286-02",
+    "p285-00",
+    "p092-00",
+    "p159-00",
+    "p286-00"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v456",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p286-02",
+    "p285-01",
+    "p286-00",
+    "p285-00",
+    "p286-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v457",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p286-02",
+    "p286-00",
+    "p285-01",
+    "p285-00",
+    "p266-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v458",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p288-00",
+    "p286-02",
+    "p266-00",
+    "p092-01",
+    "p272-01"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v459",
+   "answer_rank_exact": 7,
+   "top5": [
+    "p270-00",
+    "p125-00",
+    "p265-01",
+    "p092-00",
+    "p272-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v460",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p289-00",
+    "p288-02",
+    "p288-01",
+    "p288-03",
+    "p125-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v461",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p288-01",
+    "p288-02",
+    "p266-00",
+    "p125-00",
+    "p289-00"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  },
+  {
+   "id": "v462",
+   "answer_rank_exact": 2,
+   "top5": [
+    "p289-03",
+    "p289-02",
+    "p125-00",
+    "p092-00",
+    "p042-02"
+   ],
+   "rank": 2,
+   "failure_stage": null
+  },
+  {
+   "id": "v463",
+   "answer_rank_exact": 23,
+   "top5": [
+    "p288-01",
+    "p288-02",
+    "p125-00",
+    "p042-02",
+    "p092-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v465",
+   "answer_rank_exact": 14,
+   "top5": [
+    "p288-00",
+    "p291-00",
+    "p286-02",
+    "p283-01",
+    "p266-00"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v466",
+   "answer_rank_exact": 35,
+   "top5": [
+    "p288-00",
+    "p286-02",
+    "p266-00",
+    "p291-00",
+    "p092-01"
+   ],
+   "rank": null,
+   "failure_stage": "순위"
+  },
+  {
+   "id": "v467",
+   "answer_rank_exact": 1,
+   "top5": [
+    "p293-00",
+    "p037-00",
+    "p216-00",
+    "p037-01",
+    "p263-02"
+   ],
+   "rank": 1,
+   "failure_stage": null
+  }
+ ]
+}

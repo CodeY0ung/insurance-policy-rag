@@ -1,0 +1,116 @@
+{
+ "dev": {
+  "e5-small (현재)": {
+   "vector_top40": 230,
+   "n": 236,
+   "pool_now": 233,
+   "pool_with_this": 233,
+   "gap_ranks": [
+    144,
+    111,
+    91
+   ]
+  },
+  "e5-small-ko-v2": {
+   "vector_top40": 234,
+   "n": 236,
+   "pool_now": 233,
+   "pool_with_this": 235,
+   "gap_ranks": [
+    129,
+    16,
+    23
+   ]
+  },
+  "arctic-ko": {
+   "vector_top40": 236,
+   "n": 236,
+   "pool_now": 233,
+   "pool_with_this": 236,
+   "gap_ranks": [
+    15,
+    8,
+    1
+   ]
+  }
+ },
+ "image_tune": {
+  "e5-small (현재)": {
+   "vector_top40": 79,
+   "n": 84,
+   "pool_now": 83,
+   "pool_with_this": 83,
+   "gap_ranks": [
+    70
+   ]
+  },
+  "e5-small-ko-v2": {
+   "vector_top40": 84,
+   "n": 84,
+   "pool_now": 83,
+   "pool_with_this": 84,
+   "gap_ranks": [
+    13
+   ]
+  },
+  "arctic-ko": {
+   "vector_top40": 84,
+   "n": 84,
+   "pool_now": 83,
+   "pool_with_this": 84,
+   "gap_ranks": [
+    1
+   ]
+  }
+ },
+ "v4": {
+  "e5-small (현재)": {
+   "vector_top40": 72,
+   "n": 86,
+   "pool_now": 78,
+   "pool_with_this": 78,
+   "gap_ranks": [
+    299,
+    665,
+    96,
+    146,
+    67,
+    102,
+    60,
+    313
+   ]
+  },
+  "e5-small-ko-v2": {
+   "vector_top40": 80,
+   "n": 86,
+   "pool_now": 78,
+   "pool_with_this": 82,
+   "gap_ranks": [
+    173,
+    301,
+    7,
+    111,
+    2,
+    16,
+    28,
+    45
+   ]
+  },
+  "arctic-ko": {
+   "vector_top40": 85,
+   "n": 86,
+   "pool_now": 78,
+   "pool_with_this": 86,
+   "gap_ranks": [
+    30,
+    2,
+    1,
+    20,
+    1,
+    5,
+    10,
+    4
+   ]
+  }
+ }
+}

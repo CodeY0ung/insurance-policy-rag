@@ -1,0 +1,152 @@
+[
+ {
+  "id": "s14",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s15",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s03",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s04",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s08",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s11",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s12",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s19",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s21",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s23",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s25",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s29",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s39",
+  "verdict": "reject",
+  "memo": "2026-12-01 사용자 지시로 제외: s25와 근거 겹침, 특약 구분 모호 (최초 판정은 pass)"
+ },
+ {
+  "id": "s40",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s41",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s01",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s05",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s07",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s09",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s18",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s20",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s22",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s24",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s28",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s30",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s32",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s36",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s37",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s38",
+  "verdict": "pass",
+  "memo": ""
+ },
+ {
+  "id": "s44",
+  "verdict": "pass",
+  "memo": ""
+ }
+]

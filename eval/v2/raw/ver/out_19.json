@@ -1,0 +1,20 @@
+[
+{"slot":"v382","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v383","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"evidence가 '에 해당하는 입원 환자를 말한다'부터 잘려 있어 열거된 환자가 간호·간병통합서비스 제공 대상이라는 도입 문장(다음 각 호의 어느 하나)이 빠져 있다."},
+{"slot":"v384","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v385","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v386","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v387","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v388","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v389","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v390","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v391","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"evidence에는 '신용카드등'이라고만 되어 있고 여기에 직불카드가 포함된다는 정의 문장이 빠져 있어 직불카드 통합 가능 여부를 확인할 수 없다."},
+{"slot":"v392","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v393","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v394","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v395","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v396","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v397","answerable":true,"standalone":true,"unambiguous":true,"natural":false,"alternates":[],"verdict":"revise","problem":"'이식을 위한 장기등의 이식을 할 수 있습니까'는 동어반복의 비문에 가까워 사람이 실제로 하지 않을 표현이다."},
+{"slot":"v398","answerable":true,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"pass","problem":""},
+{"slot":"v399","answerable":false,"standalone":true,"unambiguous":true,"natural":true,"alternates":[],"verdict":"revise","problem":"evidence는 '제1항·제2항 및 제4항에 따른 요양기관'이라고만 하여, 질문의 건강보험 적용 병원과 약국이 그 요양기관에 해당한다는 제1항 내용이 빠져 있다."}
+]
