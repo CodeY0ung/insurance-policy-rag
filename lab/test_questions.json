@@ -1,0 +1,12 @@
+[
+  {"id": "t01", "question": "사랑니도 이 보험에서 말하는 영구치에 들어가나요?", "in_policy": true},
+  {"id": "t02", "question": "이를 때울 때, 밖에서 만든 것을 붙이는 방법도 충전치료인가요?", "in_policy": true},
+  {"id": "t03", "question": "아말감은 어떤 재료인가요?", "in_policy": true},
+  {"id": "t04", "question": "교정 때문에 이를 뽑아도 발치치료로 인정되나요?", "in_policy": true},
+  {"id": "t05", "question": "신경치료는 어떤 치료를 말하나요?", "in_policy": true},
+  {"id": "t06", "question": "스케일링 보험금은 1년에 몇 번까지 받을 수 있나요?", "in_policy": true},
+  {"id": "t07", "question": "파노라마 일반 촬영의 진료행위코드는 무엇인가요?", "in_policy": true},
+  {"id": "t08", "question": "장해가 얼마나 심하면 이후 보험료를 내지 않아도 되나요?", "in_policy": true},
+  {"id": "t09", "question": "접촉 사고로 내 차가 부서지면 수리비를 보상받을 수 있나요?", "in_policy": false},
+  {"id": "t10", "question": "해외여행 중에 비행기가 늦게 출발하면 보상이 있나요?", "in_policy": false}
+]

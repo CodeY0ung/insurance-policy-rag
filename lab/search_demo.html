@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관 임베딩 검색</title>
+<style>
+ body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#f4f5f7;color:#1c1e21;line-height:1.55}
+ main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;padding:10px;height:calc(100vh - 20px)}
+ section{background:#fff;border:1px solid #ddd;border-radius:6px;overflow:auto;padding:12px;min-width:0}
+ form{display:flex;gap:6px;flex-wrap:wrap}
+ input[type=text]{flex:1;min-width:220px} input,select,button{font:inherit;padding:5px 9px}
+ .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+ .questions button{font-size:12px;text-align:left}
+ .questions button.outside{border-style:dashed}
+ .card{border:1px solid #ccd;border-radius:6px;padding:8px 10px;margin:8px 0}
+ .card.dim{opacity:.35}
+ .meta{font-size:12.5px;color:#345}
+ pre{white-space:pre-wrap;word-break:break-all;margin:5px 0 0;font-family:inherit;font-size:13px}
+ #empty{font-weight:bold;font-size:18px;color:#932a20}
+ @media (max-width:860px){main{grid-template-columns:1fr;height:auto}}
+</style></head><body>
+<main>
+ <section>
+  <form id="form">
+   <input type="text" id="query" placeholder="질문을 입력하세요">
+   <label>Top-k <select id="k"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+   <button>검색</button>
+  </form>
+  <div class="row"><label for="threshold">유사도 threshold</label>
+   <input type="range" id="threshold" min="0" max="1" step="0.01" value="0"><output id="thresholdValue">0.00</output></div>
+  <div class="row questions" id="questions"></div>
+  <p class="meta">점선 버튼은 약관에 없는 질문입니다.</p>
+  <div id="empty" hidden>결과 없음</div>
+  <div id="results"></div>
+ </section>
+ <section><h2 style="margin-top:0;font-size:16px">DB의 청크 <span id="count"></span></h2><div id="chunks"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let results = [];
+function element(tag, text, className) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (className) e.className = className;
+  return e;
+}
+function card(head, text) {
+  const box = element("div", undefined, "card");
+  box.append(element("div", head, "meta"), element("pre", text));
+  return box;
+}
+function draw() {
+  const limit = Number($("threshold").value);
+  $("thresholdValue").textContent = limit.toFixed(2);
+  $("results").replaceChildren(...results.map((r, i) => {
+    const box = card((i + 1) + "위 · 유사도 " + r.score.toFixed(4) + " · " + r.page + "쪽 · " + (r.clause || "(조항 없음)") + " · " + r.chunk_id, r.text);
+    if (r.score < limit) box.classList.add("dim");
+    return box;
+  }));
+  $("empty").hidden = !(results.length && results.every(r => r.score < limit));
+}
+async function run() {
+  const q = $("query").value.trim();
+  if (!q) return;
+  const response = await fetch("/api/search?" + new URLSearchParams({q, k: $("k").value}));
+  results = await response.json();
+  draw();
+}
+$("form").onsubmit = e => { e.preventDefault(); run(); };
+$("k").onchange = run;
+$("threshold").oninput = draw;
+async function start() {
+  const questions = await (await fetch("/api/questions")).json();
+  $("questions").replaceChildren(...questions.map(item => {
+    const button = element("button", item.id + " " + item.question, item.in_policy ? "" : "outside");
+    button.type = "button";
+    button.onclick = () => { $("query").value = item.question; run(); };
+    return button;
+  }));
+  const chunks = await (await fetch("/api/chunks")).json();
+  $("count").textContent = "(" + chunks.length + "개)";
+  $("chunks").replaceChildren(...chunks.map(c => card(c.chunk_id + " · " + c.page + "쪽 · " + (c.clause || "(조항 없음)"), c.text)));
+  const params = new URLSearchParams(location.search);
+  if (params.has("q")) {
+    $("query").value = params.get("q");
+    if (params.has("threshold")) $("threshold").value = params.get("threshold");
+    run();
+  }
+}
+start();
+</script></body></html>
