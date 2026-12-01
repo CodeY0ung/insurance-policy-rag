@@ -143,3 +143,7 @@
 - 제외: 원본·쪽 PDF, 쪽 그림이 든 HTML 4개, 로그, 가상환경, chroma_db, node_modules. `pywin32`는 Windows에서만 설치되게 표시.
 - Docker는 쓰지 않기로 판단 (Python 패키지와 모델만 필요, Claude Code·훅·Chrome은 호스트 사용).
 
+## 2026-12-01: GitHub 비공개 저장소 생성, 푸시, 새 복제본 확인
+- `CodeY0ung/insurance-policy-rag`(PRIVATE) 생성, 81개 파일을 9개 커밋으로 푸시. 로컬과 원격 main의 해시 일치 확인.
+- 커밋 전 검사: 알려진 형식의 API 키·토큰과 개인 메일 주소 패턴 0건, 원본 PDF·.env·가상환경·쪽 그림 화면 미포함.
+- 새로 복제해 이 PC에서 확인: requirements 설치, 약관 해시, 채점기 테스트 10개, lab2 청킹(66개), 검수 화면(30개), DB 생성(66개) 성공. 캐시 사용. 평가 문항 생성(build_eval)은 다시 실행하지 않음.

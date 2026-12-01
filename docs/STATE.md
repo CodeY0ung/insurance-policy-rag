@@ -7,7 +7,7 @@
 ## 현재 단계
 **수업 실습 틀을 기본으로 진행.** 실습 1~3 완료, 채점기 작성, 평가 문항 초안 30개 생성.
 **사용자 검수 미완료** (`eval/review.html`, 결과 파일은 아직 없음. 선택은 이전 PC 브라우저에만 있음).
-- 새 PC 준비 절차: `docs/HANDOFF.md` (새 PC에서의 환경 구성은 아직 안 함)
+- 저장소(비공개): https://github.com/CodeY0ung/insurance-policy-rag / 절차: `docs/HANDOFF.md` (실제 새 PC에서는 아직 안 함)
 
 ## 다음 할 일
 1. (새 PC) 환경 구성 -> 검수 화면 다시 만들기 -> 검수 이어서 하기

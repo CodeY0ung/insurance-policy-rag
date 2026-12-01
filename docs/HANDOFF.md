@@ -2,6 +2,14 @@
 
 작성: 2026-12-01. 현재 상태는 `STATE.md`, 지난 결정과 이유는 `HISTORY.md`.
 
+저장소(비공개): https://github.com/CodeY0ung/insurance-policy-rag
+```
+git clone https://github.com/CodeY0ung/insurance-policy-rag.git
+```
+2026-12-01에 이 PC의 빈 폴더에 새로 받아 4절의 환경 생성, 해시 확인(PDF는 기존 파일 복사), 테스트, 청킹, 검수 화면, DB 생성이
+성공함을 확인했다(패키지·모델은 캐시 사용). 실제 다른 PC에서는 확인하지 않았다. 재생성한 `chunks.jsonl`, `review_set.json`은
+내용이 같고 줄바꿈(CRLF) 때문에 변경으로 보일 수 있다.
+
 ## 1. 지금까지의 주요 내용
 | 구분 | 한 일 | 결과·위치 |
 |---|---|---|
