@@ -1,0 +1,271 @@
+<title>보험약관 RAG 쉬운 설명</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* layout: 기술 문서. 목차 → 문제 정의 → 대회 규칙 → 정정 → 진행 내역 → 청킹 확인 → 남은 일 */
+:root{--bg:#f7f8f9;--panel:#fff;--fg:#1a1f24;--muted:#55606b;--line:#d5dbe1;--accent:#1d5a96;--tint:#e8f0f8;
+--sans:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;--mono:Consolas,"Malgun Gothic",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111518;--panel:#191e23;--fg:#e5eaee;--muted:#a0acb7;--line:#303941;--accent:#8cc2f5;--tint:#172b3e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111518;--panel:#191e23;--fg:#e5eaee;--muted:#a0acb7;--line:#303941;--accent:#8cc2f5;--tint:#172b3e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.75}
+main{max-width:880px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+h1{font-size:27px;margin:0;line-height:1.35}
+h2{font-size:21px;margin:0;border-bottom:2px solid var(--accent);padding-bottom:6px;text-wrap:balance}
+h3{font-size:16.5px;margin:10px 0 0}
+p{margin:0;max-width:74ch}ul,ol{margin:0;padding-left:1.35em;max-width:78ch}li{margin-bottom:3px}
+.muted{color:var(--muted);font-size:14px}
+.note{background:var(--tint);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+tbody tr:last-child>*{border-bottom:0}thead th{color:var(--muted);font-size:13px}
+pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65}
+code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+a{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:2px solid var(--accent)}
+</style>
+<main>
+<section>
+<h1>보험약관 RAG 쉬운 설명</h1>
+<p class="muted">2026-11-30까지의 정리</p>
+<div class="note">
+<p><b>과제:</b> 294쪽 치아보험 약관에서 질문 250개 각각의 답이 되는 원문 구간을 검색해, 질문당 최대 5개를 관련도 순으로 제출합니다.</p>
+<p><b>목표:</b> RAG의 원리를 이해하고 설명할 수 있게 되는 것, 수업 실습을 한 번 완주하는 것, 대회 1등입니다.</p>
+<p><b>현재:</b> 수업 실습 순서를 따라가고 있습니다. 실습 1(파서 비교)은 마쳤고, 실습 2(청킹)는 입력 파일을 만드는 단계까지 했습니다. <b>우리 시스템의 검색 점수는 아직 한 번도 재지 않았습니다.</b></p>
+</div>
+<ol>
+<li><a href="#problem">RAG 검색 파이프라인의 구성</a></li>
+<li><a href="#rules">대회 규칙</a></li>
+<li><a href="#fix">이번에 정정한 내용</a></li>
+<li><a href="#done">지금까지 진행한 작업</a></li>
+<li><a href="#chunk">청킹 질문의 답</a></li>
+<li><a href="#next">진행 상태와 다음 작업</a></li>
+</ol>
+</section>
+
+<section id="problem">
+<h2>1. RAG 검색 파이프라인의 구성</h2>
+<p>RAG(Retrieval-Augmented Generation)는 질문과 관련된 문서를 먼저 검색하고, 그 검색 결과를 LLM의 입력에 넣어 답을 생성하는 방식입니다. <b>이번 대회는 이 중 검색(retrieval) 결과만 채점합니다.</b> 답변 생성은 수업 실습 6에서 다룹니다.</p>
+<p>앞 단계의 출력이 다음 단계의 입력이 됩니다. 따라서 앞에서 잘못된 내용은 뒤 단계에도 영향을 줍니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>단계</th><th>입력 → 출력</th><th>하는 일</th><th>잘못되면 생기는 문제</th></tr></thead>
+<tbody>
+<tr><th>파싱</th><td>PDF → 텍스트</td><td>PDF에서 글자를 추출하고 읽는 순서, 제목, 표 구조를 복원합니다.</td><td>글자 누락, 읽는 순서 오류, 표의 행과 열 뒤섞임</td></tr>
+<tr><th>정제</th><td>텍스트 → 정리된 텍스트</td><td>쪽마다 반복되는 머리말·바닥글·쪽 번호를 제거하고, 줄바꿈으로 끊긴 단어를 잇습니다.</td><td>본문 중간에 불필요한 글이 끼거나 단어가 둘로 끊김</td></tr>
+<tr><th>청킹</th><td>긴 텍스트 → 청크 목록</td><td>검색 단위가 되는 짧은 구간(청크)으로 나눕니다.</td><td>답의 근거가 두 청크로 나뉨</td></tr>
+<tr><th>메타데이터</th><td>청크 → 청크 + 속성</td><td>쪽, 관, 조항, 특약 같은 정보를 청크에 붙입니다.</td><td>비슷한 조항이 어느 특약의 것인지 구분하지 못함</td></tr>
+<tr><th>색인</th><td>청크 → 검색용 자료</td><td>임베딩 벡터와 BM25 색인을 만듭니다.</td><td>모델이나 단어 분리 방식이 맞지 않으면 관련 청크를 놓침</td></tr>
+<tr><th>1차 검색</th><td>질문 → 후보 청크</td><td>색인에서 관련 있는 청크를 여러 개 가져옵니다.</td><td>정답 청크가 후보에 없으면 뒤에서 되살릴 수 없음</td></tr>
+<tr><th>리랭킹 (선택)</th><td>후보 → 다시 정렬한 후보</td><td>질문과 후보를 한 쌍씩 모델에 넣어 점수를 다시 매깁니다.</td><td>정답이 아래 순위로 밀림, 실행 시간 증가</td></tr>
+<tr><th>출력</th><td>정렬된 후보 → 제출 파일</td><td>상위 5개의 원문을 순위대로 저장합니다.</td><td>같은 내용이 여러 자리를 차지함, 길이 제한으로 잘림</td></tr>
+</tbody></table></div>
+<h3>1차 검색에 쓰는 두 가지 방식</h3>
+<ul>
+<li><b>임베딩 검색(dense retrieval)</b>: 임베딩 모델이 텍스트를 벡터로 바꿉니다. 질문 벡터와 청크 벡터의 유사도(보통 코사인 유사도)가 높은 순서로 가져옵니다. 단어가 달라도 뜻이 비슷하면 찾을 수 있습니다.</li>
+<li><b>BM25 검색(lexical retrieval)</b>: 질문과 청크에 함께 나오는 단어를 점수로 계산합니다. 드문 단어가 일치할수록 점수가 크고, 청크 길이도 반영합니다. 보험 용어나 조항 번호처럼 글자가 정확히 일치해야 하는 검색에 쓰입니다. 한국어는 조사와 어미가 붙으므로 단어를 어떻게 나누는지가 중요합니다. Kiwi는 이 일을 하는 한국어 형태소 분석기입니다.</li>
+<li>두 결과를 합치는 것을 <b>하이브리드 검색</b>이라고 합니다. <b>RRF</b>(Reciprocal Rank Fusion)는 각 검색에서의 순위로 <code>1/(k+순위)</code>를 계산해 더합니다. <b>점수 결합</b>은 두 점수의 범위를 맞춘 뒤 가중치를 곱해 더합니다.</li>
+</ul>
+</section>
+
+<section id="rules">
+<h2>2. 대회 규칙</h2>
+<p>출처는 두 곳입니다. <b>[사이트]</b>는 2026-11-30에 확인한 대회 사이트의 안내이고, <b>[PDF]</b>는 2주차 수업 자료입니다.</p>
+
+<h3>2.1 데이터와 과제 [사이트, PDF 55쪽]</h3>
+<ul>
+<li>문서는 신한 치아보험 약관 294쪽입니다. 주계약 약관, 여러 특약, 별첨·분류표가 있습니다. 수업 자료에는 보통약관 7관과 특약 9개로 적혀 있습니다.</li>
+<li>질문 250개마다 답의 근거가 되는 약관 문단을 찾습니다. 정답 위치는 공개되지 않습니다.</li>
+<li>파싱, 청킹, 임베딩, BM25, 하이브리드, 리랭킹 등 방법은 자유입니다.</li>
+</ul>
+
+<h3>2.2 제출 형식 [사이트]</h3>
+<div class="scroll"><table><tbody>
+<tr><th>파일</th><td>JSON 파일 1개, 3MB 이하</td></tr>
+<tr><th>contexts</th><td>검색한 원문 문자열의 배열입니다. 관련도가 높은 순서로 넣으며 질문당 최대 5개입니다.</td></tr>
+<tr><th>길이</th><td>항목 하나(passage)는 최대 500자입니다. 초과하는 부분은 잘라 내고 채점합니다.</td></tr>
+<tr><th>누락</th><td>빠뜨린 질문은 0점입니다.</td></tr>
+<tr><th>무시되는 항목</th><td><code>team</code>과 <code>question</code>은 있어도 무시됩니다. 팀 이름은 접속할 때 입력한 이름을 씁니다.</td></tr>
+</tbody></table></div>
+<pre>{"results": [
+  {"id": "q001", "contexts": ["1순위 원문", "2순위 원문", "... 최대 5개"]},
+  {"id": "q002", "contexts": ["..."]}
+]}</pre>
+
+<h3>2.3 정답 판정 방법 [사이트]</h3>
+<p>청크 번호나 쪽 번호는 보지 않고 <b>텍스트 내용만</b> 비교합니다. 비교 대상은 우리가 낸 passage와, 운영 측이 가진 비공개 정답 근거 문장입니다.</p>
+<ol>
+<li>두 텍스트에 <b>유니코드 NFKC 정규화</b>를 적용합니다. 전각 문자와 반각 문자처럼 코드는 다르지만 호환되는 문자를 하나의 형태로 통일하는 처리입니다.</li>
+<li>두 텍스트에서 <b>공백과 문장부호를 제거</b>합니다.</li>
+<li><b>글자 2-gram</b>으로 바꿉니다. 연속한 두 글자를 한 칸씩 이동하며 뽑는 방식입니다. 예: <code>치아 치료</code> → 공백 제거 <code>치아치료</code> → <code>치아</code>, <code>아치</code>, <code>치료</code></li>
+<li><b>coverage</b>를 계산합니다. 정답 근거의 2-gram 가운데 passage에도 들어 있는 비율이며, 같은 2-gram의 반복 횟수도 반영합니다. <b>0.7 이상이면 그 passage는 정답(hit)</b>입니다.</li>
+</ol>
+<p>예를 들어 정답 근거에서 2-gram이 100개 나오면, <b>passage 하나에</b> 그중 70개 이상이 있어야 합니다. 판정은 passage마다 따로 합니다. 근거가 두 passage에 50개씩 나뉘어 있으면 둘 다 50%이므로 둘 다 오답입니다. 이 때문에 대략 150자 미만의 짧은 청크는 불리하다고 안내돼 있습니다.</p>
+<p class="muted">사이트에는 어떤 문자를 문장부호로 분류하는지까지는 적혀 있지 않습니다. 자체 채점기에서 이 부분은 근사가 됩니다.</p>
+
+<h3>2.4 특약과 반복 문구 [사이트]</h3>
+<p>특약은 주계약에 덧붙이는 개별 계약 조항입니다. 이 약관에는 특약마다 비슷한 조항이 반복됩니다.</p>
+<ul>
+<li>질문이 <b>특정 특약을 가리키면</b> 그 특약의 조항만 정답으로 인정합니다.</li>
+<li>질문에 <b>특약 이름이 없고</b> 똑같은 조항이 여러 곳에 있으면, 어느 곳의 것이든 인정합니다.</li>
+</ul>
+
+<h3>2.5 평가 지표 [사이트]</h3>
+<div class="scroll"><table>
+<thead><tr><th>지표</th><th>계산 방법</th><th>용도</th></tr></thead>
+<tbody>
+<tr><th>MRR@5</th><td>질문마다 처음으로 정답인 passage의 순위를 r이라 하면 점수는 1/r입니다. 5위 안에 정답이 없으면 0점입니다. 250개 점수의 평균입니다. 순위별 점수는 1위 1, 2위 0.5, 3위 0.333, 4위 0.25, 5위 0.2입니다.</td><td>주 지표</td></tr>
+<tr><th>Hit@5</th><td>상위 5개 안에 정답이 하나라도 있는 질문의 비율입니다.</td><td>보조 지표, 1차 동점 기준</td></tr>
+<tr><th>Hit@1</th><td>1위가 정답인 질문의 비율입니다.</td><td>보조 지표, 2차 동점 기준</td></tr>
+</tbody></table></div>
+<p>리더보드에는 이름별로 MRR@5가 가장 높은 제출이 표시됩니다. 배포된 Baseline의 점수는 <b>0.5321</b>입니다. Baseline은 pymupdf4llm으로 파싱하고, 500자로 청킹한 뒤, multilingual-e5-small 임베딩과 Chroma 벡터 DB로 상위 5개를 검색합니다. 사이트 안내상 CPU로 약 2분 30초 걸립니다.</p>
+
+<h3>2.6 제출 제한 [사이트]</h3>
+<ul>
+<li>이름당 하루 5회이며 한국 시간 자정에 초기화됩니다. 형식 오류로 거절된 업로드는 횟수에 포함되지 않습니다.</li>
+<li>채점은 대기열 순서대로 하며 보통 1~4분 걸립니다.</li>
+<li>별도 인증이 없습니다. 같은 이름으로 접속하면 제출 기록과 일일 한도를 함께 씁니다.</li>
+</ul>
+
+<h3>2.7 준수 사항과 금지 행위 [PDF 61쪽]</h3>
+<div class="scroll"><table>
+<thead><tr><th>지켜야 할 것</th><th>하면 안 되는 것</th></tr></thead>
+<tbody>
+<tr><td>모든 검색 결과는 코드가 자동으로 만든다.</td><td>평가셋 질문의 근거를 사람이 직접 찾아 넣기 (57쪽에도 있음)</td></tr>
+<tr><td>근거 자료는 이 약관 PDF만 사용한다.</td><td>질문별 정답 passage를 코드에 하드코딩하기. 하드코딩은 특정 질문의 결과를 코드에 직접 적어 두는 것입니다.</td></tr>
+<tr><td>사용한 모델, 도구, 설정을 기록한다.</td><td>평가셋을 외부에 공유하기</td></tr>
+<tr><td>같은 코드로 결과를 다시 만들 수 있어야 한다.</td><td>다른 팀의 결과 파일 복사하기</td></tr>
+</tbody></table></div>
+<p><b>위반이 확인되면 해당 제출은 순위에서 제외됩니다.</b> 이번에 읽은 사이트 안내에는 금지 행위 목록이 없었습니다. 이 목록의 출처는 수업 자료입니다.</p>
+<p>최종 제출물은 실행 방법이 포함된 코드, 최종 <code>submission.json</code>, 변경 내용과 점수를 적은 Run 기록 표입니다. 3위까지는 전략, 실패 사례, 배운 점을 5분 발표합니다. [PDF 63쪽]</p>
+
+<h3>2.8 우리 프로젝트에서 추가로 정한 규칙</h3>
+<p>아래는 <b>대회 공식 규칙이 아니라</b> 위반 위험을 줄이려고 우리가 정한 것입니다.</p>
+<ul>
+<li>Claude도 대회 질문의 근거를 찾아 넣거나 정답을 표시하지 않습니다.</li>
+<li>대회 질문 몇 개에만 맞는 동의어 사전이나 예외 규칙을 만들지 않습니다. 개선의 근거는 직접 만든 평가셋에서 찾습니다.</li>
+<li>대회 질문이 담긴 파일은 아티팩트로 게시하지 않습니다.</li>
+<li>대회 질문을 외부 API로 보내는 방식은 사용 전에 사용자의 허락을 받습니다.</li>
+<li>passage에는 약관 원문만 넣고, 요약문이나 생성한 문장을 섞지 않습니다.</li>
+</ul>
+</section>
+
+<section id="fix">
+<h2>3. 이번에 정정한 내용</h2>
+<p><code>docs/SPEC.md</code>는 프로젝트의 요구사항과 규칙을 적은 문서입니다. Claude가 이 문서를 작성할 때 <b>출처가 없는 문장과 자체 해석을 대회 사실·규칙 항목에 섞었습니다.</b> 수업 자료와 대회 사이트를 대조해 아래와 같이 고쳤습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>이전 내용</th><th>확인 결과</th><th>수정</th></tr></thead>
+<tbody>
+<tr><td>질문 id나 질문 문장에 따라 분기하는 코드는 금지</td><td>수업 자료와 사이트 안내에서 찾지 못했습니다.</td><td>삭제했습니다.</td></tr>
+<tr><td>사람이나 Claude의 정답 표시는 금지</td><td>수업 자료의 주체는 "사람"입니다. Claude까지 포함한 것은 자체 해석입니다.</td><td>Claude 부분은 우리 프로젝트의 규칙으로 옮겼습니다.</td></tr>
+<tr><td>공백 처리 등 채점 구현은 비공개</td><td>틀린 내용입니다. 사이트에 판정 절차가 공개돼 있습니다.</td><td>2.3의 4단계를 적었습니다.</td></tr>
+<tr><td>Baseline 0.53</td><td>사이트에는 0.5321로 적혀 있습니다.</td><td>0.5321로 적었습니다.</td></tr>
+<tr><td>(없던 내용)</td><td>사이트에서 500자 초과분 처리 등 세부 조건을 확인했습니다.</td><td>추가했습니다.</td></tr>
+</tbody></table></div>
+<p>첫 번째 문장을 근거로 "특약명을 감지하는 기능은 규칙 위반일 수 있으니 운영 측에 확인해야 한다"고 안내한 것도 틀렸습니다. <b>특약명 감지</b>는 질문에 특약 이름이 있는지 찾아, 해당 특약 청크를 우선하는 기능입니다. 이를 금지하는 문구는 수업 자료와 사이트 안내에서 찾지 못했습니다.</p>
+<p>채점 절차를 확인해서 달라지는 점도 있습니다.</p>
+<ul>
+<li>공백 차이는 <b>정답 판정</b>에 영향이 없습니다. 예를 들어 파서가 <code>말합니다</code>를 <code>말합 니다</code>로 추출해도 판정할 때는 같습니다. 그러나 BM25의 단어 분리와 임베딩에는 원래 문자열이 들어가므로 <b>검색 순위</b>에는 영향을 줄 수 있습니다. 실제 영향의 크기는 재지 않았습니다.</li>
+<li>Docling 출력에서는 <code>&lt;</code>가 <code>&amp;lt;</code>라는 문자열로 바뀌었습니다. 원문에 없는 글자 <code>lt</code>가 생기므로 원래 문자로 되돌려야 합니다.</li>
+<li>마크다운 기호 중 문장부호로 분류되는 것은 판정 전에 제거됩니다. <code>|</code> 같은 기호의 처리 여부는 알 수 없습니다. 어느 쪽이든 제출할 때는 500자 길이에 포함됩니다.</li>
+</ul>
+</section>
+
+<section id="done">
+<h2>4. 지금까지 진행한 작업</h2>
+
+<h3>4.1 작업 기록 체계</h3>
+<p>대화가 길어지면 이전 내용이 요약되므로, 필요한 정보를 파일로 남깁니다. <code>SPEC.md</code>에는 요구사항과 규칙, <code>STATE.md</code>에는 현재 상태, <code>HISTORY.md</code>에는 지난 작업과 결정 이유를 적습니다. <code>CLAUDE.md</code>에는 작업을 시작하고 끝낼 때 이 문서들을 읽고 갱신하는 절차를 적었습니다.</p>
+
+<h3>4.2 파서 비교</h3>
+<p>실습 1에서 pymupdf4llm, Docling, MarkItDown의 마크다운 변환 결과를 비교했습니다. 이후 파서 64개를 조사했고, 로컬에서 돌린 11개를 같은 10쪽으로 비교했습니다.</p>
+<p>특히 본 것은 <b>줄바꿈 처리</b>입니다. PDF는 문장이 줄 폭을 넘으면 단어 중간에서도 줄을 바꿉니다. 이 약관에서는 줄 끝에 공백이 있으면 단어와 단어의 경계이고, 없으면 단어 중간인 패턴이 확인됐습니다. 이 정보가 남아 있으면 규칙으로 단어를 이을 수 있습니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>파서</th><th>10쪽의 줄바꿈 97곳에서 확인한 결과</th></tr></thead>
+<tbody>
+<tr><th>PyMuPDF</th><td>단어를 잇지는 않지만, 97곳 모두에서 줄바꿈과 줄 끝 공백 정보를 남겼습니다.</td></tr>
+<tr><th>pdfminer.six</th><td>97곳 모두 올바르게 이어서 출력했습니다. 대신 기본 설정에서 확인한 조 제목 4개가 본문과 한 줄로 붙었습니다.</td></tr>
+<tr><th>Docling</th><td>단어 경계 39곳은 맞았지만, 단어 중간 58곳에는 공백을 넣었습니다.</td></tr>
+</tbody></table></div>
+<p><b>PyMuPDF는 대회용 파서의 임시 후보입니다.</b> 이 측정은 비교 기준을 PyMuPDF의 좌표 정보로 만들어서 PyMuPDF에 유리합니다. 어느 파서가 검색 점수가 높은지는 재지 않았습니다. 정제, 청킹, 검색까지 연결해 평가하는 작업은 기준 문서(<code>eval/parser_eval/PROTOCOL.md</code>)만 만들고 중단했습니다. PyMuPDF의 라이선스는 AGPL-3.0 또는 상용이므로 코드를 제출한다면 조건을 확인해야 합니다.</p>
+
+<h3>4.3 검색 파이프라인 후보 조사</h3>
+<p>공개 벤치마크, 논문, GitHub 저장소를 조사해 후보 5개를 구성했습니다. <b>모두 우리 약관으로 실행하거나 점수를 잰 적이 없는 설계안입니다.</b></p>
+<div class="scroll"><table>
+<thead><tr><th>후보</th><th>주요 구성</th><th>목적과 조건</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>500자 슬라이딩 윈도(150자씩 겹치며 자름), multilingual-e5-small, Kiwi BM25, 리랭커 없음</td><td>비교 기준이 되는 가장 단순한 구성</td></tr>
+<tr><th>B</th><td>조·항 단위 청킹, snowflake-arctic-embed-l-v2.0-ko, Kiwi BM25, KURE-Reranker-nano</td><td>조사에서 추천한 구성</td></tr>
+<tr><th>C</th><td>두 크기의 청크, KURE-v3 임베딩, BM25와 학습형 sparse 검색(단어별 가중치를 모델이 학습), 큰 리랭커 비교</td><td>이 PC에서 실행되는지와 시간을 먼저 확인해야 함</td></tr>
+<tr><th>D</th><td>KURE-v2의 late interaction(텍스트를 토큰별 벡터로 비교), 글자 2-gram BM25, 작은 단위로 검색하고 큰 구간 반환</td><td>다른 검색 방식을 시험</td></tr>
+<tr><th>E</th><td>C와 비슷한 구성 + 무료 GPU 노트북의 큰 리랭커</td><td>약관과 대회 질문이 외부 서버로 가므로 허락 필요</td></tr>
+</tbody></table></div>
+<p><b>B를 추천한 이유</b>는 모든 단계가 분리돼 있어 실패 원인을 단계별로 확인하기 쉽고, 로컬에서 실행하는 구성이기 때문입니다. 임베딩 모델은 한국 법령 조문 검색 벤치마크(LawIRKo)에서 MRR@5가 0.720으로 e5-small의 0.519보다 높았습니다. 다만 보험 약관의 결과가 아니며 대회 점수 0.5321과 비교할 수 없습니다. 조 단위 청킹, 하이브리드 검색 같은 요소는 자료마다 효과가 달랐습니다.</p>
+<p><a href="https://claude.ai/artifact/1sUuQxNUfQNAriprL9fvnM">파이프라인 조사 보고서 (근거와 출처 포함)</a></p>
+
+<h3>4.4 진행 방식 결정</h3>
+<div class="note"><p>후보를 바로 구현하지 않고 <b>수업 실습의 구성을 먼저 만듭니다.</b> 그다음 직접 만든 평가셋에서 실패 사례를 분석해, 필요한 구성 요소를 추가하거나 제거하거나 교체합니다. 실습은 수업의 설정값을 그대로 쓰고, 개선 실험은 대회용 <code>contest/</code> 폴더에서 따로 합니다.</p></div>
+
+<h3>4.5 자체 평가셋 계획 (아직 만들지 않음)</h3>
+<p>리더보드는 하루 5회만 제출할 수 있고 어떤 질문이 틀렸는지 사이트 안내상 제공 여부를 확인하지 못했습니다. 그래서 정답을 아는 자체 질문 묶음이 필요합니다.</p>
+<ol>
+<li>약관에서 정답 근거가 될 원문을 먼저 뽑습니다. 근거는 청크 번호가 아니라 <b>원문 텍스트</b>로 저장합니다. 청킹 방법이 바뀌어도 같은 평가셋을 쓸 수 있습니다.</li>
+<li>LLM으로 질문 초안을 만듭니다. 근거 문구를 그대로 베낀 질문은 BM25에 유리하므로 표현을 바꾼 질문을 섞습니다.</li>
+<li>코드로 근거가 원문에 있는지와 질문 중복을 검사하고, 사람이 표본을 검수합니다. 처음에는 30문항을 확인합니다.</li>
+<li>개선할 때 쓰는 개발용 문항과, 마지막 확인에만 쓰는 문항을 나눕니다.</li>
+<li>대회 질문은 사용하지 않습니다.</li>
+</ol>
+</section>
+
+<section id="chunk">
+<h2>5. 청킹 질문의 답</h2>
+<p><b>질문:</b> Docling이 만든 38쪽 마크다운 파일(945자)을 "줄 맨 앞의 <code>제n조</code>에서 자르기"로 나누면 청크가 몇 개일까요?</p>
+<div class="note"><p><b>답: 1개입니다.</b> 자르는 위치를 하나도 찾지 못해 945자 전체가 청크 하나가 됩니다. 코드로 실행해 확인했습니다.</p></div>
+<h3>이유</h3>
+<p>파일의 조 제목 줄은 아래처럼 <code>##</code>으로 시작합니다. <code>##</code>은 마크다운에서 제목을 표시하는 기호이며, Docling이 붙였습니다.</p>
+<pre>## 제2조의4 "치아관련 질병", "치아치료"의 정의 및 진단확정
+- ① 이 계약에 있어서 "치아관련 질병"이라 함은 ...
+## 제2조의5 "크라운치료"의 정의</pre>
+<p>사용한 정규식은 다음과 같습니다. <code>(?m)^</code>는 각 줄의 시작 위치를 뜻합니다. 그 위치 바로 뒤에 <code>제</code>, 숫자, <code>조</code>가 와야 합니다.</p>
+<pre>(?m)^(?=제\s*\d+\s*조)</pre>
+<p>제목 줄은 시작이 <code>#</code>이므로 일치하지 않습니다. ②번 문장 안에도 <code>제2조의5</code> 같은 표현이 있지만 줄 맨 앞이 아니어서 일치하지 않습니다. 그런 표현은 다른 조항을 가리키는 것이므로 그 위치에서 자르면 안 됩니다.</p>
+<h3>제목 기호를 허용하면</h3>
+<p>줄 맨 앞의 <code>##</code>이 있어도 되도록 정규식을 바꿔 시험하면 청크가 4개 생깁니다.</p>
+<pre>(?m)^(?=(?:#+ )?제\s*\d+\s*조)</pre>
+<div class="scroll"><table><thead><tr><th>청크</th><th>글자 수</th></tr></thead><tbody>
+<tr><td>제2조의4</td><td>339</td></tr><tr><td>제2조의5</td><td>152</td></tr><tr><td>제2조의6</td><td>332</td></tr><tr><td>제2조의7</td><td>116 (38쪽 파일에 있는 부분만)</td></tr>
+</tbody></table></div>
+<p>마지막 청크는 "아래의 원인으로 발치하는 경우에는 제외합니다"에서 파일이 끝납니다. 제외하는 원인은 이 파일에 없습니다. <b>쪽 단위 파일을 따로 청킹하면 다음 쪽에 이어지는 내용과 분리될 수 있습니다.</b></p>
+<p><b>확인할 원칙:</b> 청킹 규칙은 파서가 실제로 출력한 문자열의 형태에 맞아야 합니다. 규칙을 적용한 뒤에는 청크 개수, 길이, 실제 내용을 확인해야 합니다. 위 시험은 구조 기준 분할만 확인한 것이며, 실습 2의 세 방식 비교는 아직 하지 않았습니다.</p>
+</section>
+
+<section id="next">
+<h2>6. 진행 상태와 다음 작업</h2>
+<div class="scroll"><table>
+<thead><tr><th>작업</th><th>내용</th><th>상태</th></tr></thead>
+<tbody>
+<tr><th>실습 1</th><td>파서 3종 비교</td><td>완료</td></tr>
+<tr><th>실습 2</th><td>청킹 3종 비교, 메타데이터 추가</td><td>36~45쪽 파싱만 완료</td></tr>
+<tr><th>실습 3</th><td>임베딩 검색 (multilingual-e5-small, Chroma)</td><td>시작 전</td></tr>
+<tr><th>실습 4</th><td>BM25와 하이브리드 검색 (RRF)</td><td>시작 전</td></tr>
+<tr><th>실습 5</th><td>리랭킹</td><td>시작 전</td></tr>
+<tr><th>실습 6</th><td>출처를 인용한 답변 생성, 근거가 없으면 답변 보류</td><td>시작 전</td></tr>
+<tr><th>실습 7</th><td>자체 평가</td><td>시작 전</td></tr>
+<tr><th>Baseline 제출</th><td>배포 기본 구성으로 제출</td><td>시작 전</td></tr>
+<tr><th>대회 개선</th><td>실패 분석과 구성 요소 교체</td><td>시작 전</td></tr>
+</tbody></table></div>
+<h3>바로 다음: 실습 2</h3>
+<p>38쪽 파일을 세 방식으로 청킹해 비교합니다.</p>
+<ol>
+<li><b>고정 길이 분할:</b> 200자씩 자르고, 앞 청크와 40자를 겹칩니다. 겹침은 경계에 걸린 내용이 한쪽 청크에서라도 이어지게 하려는 설정입니다.</li>
+<li><b>재귀 분할:</b> LangChain의 <code>RecursiveCharacterTextSplitter</code>를 씁니다. 문단 경계에서 먼저 나누고, 그래도 길면 줄바꿈, 공백, 글자 순서로 더 작은 경계를 사용합니다. 최대 200자, 겹침 40자입니다.</li>
+<li><b>문서 구조 분할:</b> 줄 맨 앞의 <code>제n조</code>에서 자릅니다.</li>
+</ol>
+<p>각 청크에는 규칙으로 쪽, 관, 조항, 글자 수를 붙입니다. 결과는 <code>chunk_compare.html</code>에서 원문과 나란히 비교합니다. 그다음 36~45쪽 전체를 조 단위로 자른 뒤 각 조 안을 200자(겹침 40자)로 나눠 <code>chunks.jsonl</code>로 저장합니다. 이 파일이 실습 3의 입력입니다.</p>
+<h3>아직 확인하지 못한 것</h3>
+<ul>
+<li>우리 약관에서 어떤 구성의 검색 점수가 가장 높은지</li>
+<li>추천 후보의 모델이 이 PC(4코어, NVIDIA GPU 없음)에서 얼마나 걸리는지</li>
+<li>현재 리더보드의 점수 분포</li>
+</ul>
+</section>
+</main>
