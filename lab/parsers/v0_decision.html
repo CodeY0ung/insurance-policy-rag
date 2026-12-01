@@ -1,0 +1,142 @@
+<title>v0 파서 선정 근거</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: 판정문 → 원리 → 증거 → 반론 → 한계 순서의 한 단 결정 문서 */
+:root{--bg:#fbfcfd;--panel:#f0f3f6;--fg:#17202a;--muted:#55616e;--line:#d6dde4;--done:#2a78d6;--clue:#1baf7a;--lost:#e34948;
+--sans:"IBM Plex Sans KR",system-ui,sans-serif;--mono:"IBM Plex Mono","IBM Plex Sans KR",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--panel:#1d232a;--fg:#e8edf2;--muted:#a3afbb;--line:#333c46;--done:#3987e5;--clue:#199e70;--lost:#e66767;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181d;--panel:#1d232a;--fg:#e8edf2;--muted:#a3afbb;--line:#333c46;--done:#3987e5;--clue:#199e70;--lost:#e66767;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.75 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;text-wrap:balance}
+h2{font-size:19px;margin:48px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 4px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:13.5px}
+.verdict{background:var(--panel);padding:16px 18px;margin-top:20px}
+pre{font:13.5px/2 var(--mono);background:var(--panel);padding:12px 14px;overflow-x:auto;white-space:pre;margin:8px 0}
+pre b{color:var(--bg);background:var(--fg);padding:0 3px;font-weight:600}
+code{font-family:var(--mono);font-size:.92em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted)}td.n,th.n{text-align:right;white-space:nowrap}
+tr.pick td{background:var(--panel);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;margin:12px 0}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 12px;align-items:center;padding:5px 0}
+.name{font-size:13.5px}
+.bar{display:flex;gap:2px;height:22px}
+.seg{height:100%;min-width:3px;cursor:default}.seg:last-child{border-radius:0 4px 4px 0}
+.nums{grid-column:2;font-size:12.5px;color:var(--muted);margin-top:-2px}
+#tip{position:fixed;display:none;background:var(--fg);color:var(--bg);font-size:12.5px;padding:5px 9px;pointer-events:none;z-index:5}
+@media (max-width:520px){.row{grid-template-columns:1fr}.nums{grid-column:1}}
+li{margin:5px 0}
+</style>
+<main>
+<h1>v0는 PyMuPDF: 완성본이 아니라 고칠 재료를 고릅니다</h1>
+<p>보험 약관 PDF용 우리 파서의 출발점을 정하는 문서입니다.</p>
+<div class="verdict">
+<p><b>설득하려는 주장:</b> 줄 잇기 규칙을 직접 만들 생각이라면, <code>PyMuPDF</code> 원문 출력이 시작점으로 알맞습니다.</p>
+<p><b>주장하지 않는 것:</b> 지금 출력이 가장 좋다거나, 검색 점수가 가장 높다는 말은 아닙니다. 판정한 줄바꿈 97곳 중 <b>그대로 정답인 곳은 0곳</b>이고, 검색 점수는 아직 재지 않았습니다.</p>
+</div>
+<p class="muted">처음 파서 조사에서는 pdfplumber 74.0점, PyMuPDF 73.5점이었습니다. 이 점수는 모델의 판단이 섞여 있어 0.5점 차이에는 의미가 없습니다. 그래서 아래 근거는 이 약관에서 직접 잰 값입니다.</p>
+
+<h2>v0가 해야 하는 일</h2>
+<p>v0는 아무 규칙도 더하지 않은 비교 기준입니다. 다음 버전은 여기에 규칙을 하나씩 더합니다. 그래서 세 가지가 필요합니다.</p>
+<ol>
+<li>규칙이 판단할 <b>단서가 남아 있을 것</b></li>
+<li>제목과 표를 가를 <b>좌표를 얻을 수 있을 것</b></li>
+<li>전체 문서를 <b>빠르게 반복 실행할 수 있을 것</b></li>
+</ol>
+
+<h2>원리: 줄 끝의 공백 하나</h2>
+<p>아래는 p.38 출력입니다. <b>␣</b>는 공백, <b>↵</b>는 줄바꿈을 보이게 표시한 것입니다.</p>
+<p><code>PyMuPDF</code></p>
+<pre>…치아의 강도가 약<b>↵</b>해질 것이 …        공백 없음 → 붙인다: 약해질
+…치아에 손상이 생기는 경우에 손상된<b>␣↵</b>부위를 …   공백 있음 → 띄운다: 손상된 부위를</pre>
+<p><code>pdfminer.six</code> 기본값: 단어는 이었지만 제목과 본문의 경계가 없어졌습니다.</p>
+<pre>제2조의5 “크라운치료”의 정의이 계약에 있어서 …</pre>
+<p><code>Docling</code>은 판정한 단어 중간 58곳에 모두 공백을 넣었습니다. <code>약 해질</code>이 되면 원래 띄어쓰기였는지 글자만 보고는 알기 어렵습니다.</p>
+
+<h2>증거 1: 단서가 남는가</h2>
+<p>10쪽에서 자동 줄바꿈으로 판정한 97곳(단어 중간 58, 단어 경계 39)입니다.</p>
+<div class="legend">
+<span><i style="background:var(--done)"></i>이미 정답</span>
+<span><i style="background:var(--clue)"></i>안 이었지만 단서가 맞음</span>
+<span><i style="background:var(--lost)"></i>틀렸거나 못 찾음</span>
+</div>
+<div id="chart"></div>
+<p class="muted"><b>이 그래프는 PyMuPDF에 유리합니다.</b> 정답 위치를 PyMuPDF가 읽은 글자와 좌표로 만들었기 때문에, PyMuPDF의 97/97은 독립된 성적이 아닙니다. 원본 대조는 p.38의 17곳만 눈으로 했습니다. “못 찾음”에는 읽는 순서나 형식이 달라 위치를 못 맞춘 경우도 들어갑니다.</p>
+<div class="scroll"><table id="data"></table></div>
+
+<h2>증거 2: 294쪽 전체 실행</h2>
+<p>10쪽에서 비슷했던 가벼운 추출기 셋을 전체 문서에 돌렸습니다. 단서 판정 대상은 2,968곳입니다.</p>
+<div class="scroll"><table>
+<tr><th>파서</th><th class="n">단서 맞음</th><th class="n">이미 정답</th><th class="n">틀림</th><th class="n">못 찾음</th><th class="n">본문 추출 시간</th></tr>
+<tr class="pick"><td>PyMuPDF</td><td class="n">2,960</td><td class="n">0</td><td class="n">8</td><td class="n">0</td><td class="n">0.3초</td></tr>
+<tr><td>pypdf</td><td class="n">2,932</td><td class="n">3</td><td class="n">9</td><td class="n">24</td><td class="n">28.9초</td></tr>
+<tr><td>pypdfium2</td><td class="n">2,065</td><td class="n">14</td><td class="n">864</td><td class="n">25</td><td class="n">2.7초</td></tr>
+</table></div>
+<ul>
+<li>셋 다 실행 오류는 없었고, 글자가 안 나온 쪽은 9개였습니다. 확인해 보니 p.294에는 선 2개가 있고, 나머지 8쪽에는 선이 없습니다. 그림은 p.2에만 2개 있습니다.</li>
+<li><code>pypdfium2</code>는 이번 호출 방식에서 단어 경계의 줄 끝 공백이 대부분 사라졌습니다.</li>
+<li><code>pypdf</code>는 7쪽에서 PyMuPDF와 글자 구성이 달랐습니다. 확인한 4쪽(90, 157, 194, 265)은 둘 다 일부 기호를 깨진 문자로 읽은 곳이었습니다. 나머지 3쪽은 확인하지 않았습니다.</li>
+<li><b>PyMuPDF에서 틀린 8곳도 있습니다.</b> 출력을 보면 화살표, 예시 계산, 들여쓴 줄 같은 곳입니다. “공백이 없으면 붙인다”를 모든 줄에 적용하면 안 됩니다.</li>
+<li>시간은 한 번 잰 값이고 표 추출은 뺐습니다. 위의 판정 기준 편향은 여기에도 있습니다.</li>
+</ul>
+
+<h2>경쟁자별 반론과 답</h2>
+<h3>“pdfminer.six는 97곳이 전부 정답인데?”</h3>
+<p>이 지표에서는 가장 좋습니다. 하지만 기본값에서 확인한 제목 4개가 모두 본문에 붙었고, p.38 본문은 889자 한 줄이었습니다. 다만 줄별 좌표를 주는 방식(<code>extract_pages</code>)과 설정 조절은 <b>시험하지 않았습니다.</b></p>
+<h3>“kordoc은 만들지 않아도 85곳이 정답인데?”</h3>
+<p>맞습니다. 당장 쓸 출력은 원문 PyMuPDF보다 낫습니다. 7곳은 틀렸고, 5곳은 줄바꿈으로 남았습니다. PyMuPDF를 고르는 이유는 Python 코드 안에서 줄과 좌표를 직접 다루며 규칙의 원리를 확인하려는 데 있습니다. 규칙을 직접 만들 생각이 없다면 kordoc이 강한 후보입니다.</p>
+<h3>“pypdf도 단서가 거의 같은데?”</h3>
+<p>가장 가까운 대안입니다. 10쪽에서는 같았고, 전체에서도 차이가 크지 않습니다. PyMuPDF를 앞에 둔 이유는 이번 실행에서 훨씬 빨랐고, 줄 좌표와 표 추출(<code>find_tables</code>)을 한 도구에서 쓸 수 있어서입니다. pypdf의 좌표 활용은 시험하지 않았습니다.</p>
+<h3>“조사 1위는 pdfplumber인데?”</h3>
+<p>기본 <code>extract_text</code>에서는 단어 경계 36곳에서 공백 단서가 사라졌습니다. p.78에서는 두 칸의 글이 <code>진단확 보험가입금액의 2%</code>처럼 섞였습니다. 설정을 바꾼 결과와 표 전용 용도는 아직 열려 있습니다.</p>
+<h3>“OpenDataLoader에 줄바꿈 유지 옵션이 있던데?”</h3>
+<p>이번에 켜고 다시 쟀습니다(Markdown 출력). 단어 중간 47곳은 단서가 맞았지만 11곳은 공백이 들어갔고, 단어 경계 39곳 중 35곳은 단서가 사라졌습니다. 다른 출력 형식은 시험하지 않았습니다.</p>
+<h3>“구조를 알아서 잡는 Docling, pymupdf4llm은?”</h3>
+<p>Docling은 단어 중간 58곳, pymupdf4llm은 50곳에 공백을 넣었습니다. Docling은 둥근 따옴표도 바꿨고, 10쪽 시험에서 쪽당 약 2.9초였습니다. 표나 레이아웃 능력 전체를 평가한 결과는 아닙니다. MarkItDown은 본문이 표로 쪼개졌고, Camelot은 표 전용이라 본문 기반이 될 수 없습니다.</p>
+
+<h2>아직 설득할 수 없는 부분</h2>
+<ul>
+<li><b>검색 성능:</b> 같은 청킹과 검색 설정으로 파서를 비교한 적이 없습니다.</li>
+<li><b>표:</b> p.78 윗부분에서 <code>find_tables(refine=True)</code>가 병합 칸을 잘 살린 것을 눈으로 봤을 뿐입니다. 표는 점수화하지 않았습니다.</li>
+<li><b>제목:</b> 10쪽의 제목 4개로는 부족합니다. PyMuPDF가 제목을 “알아본” 것이 아니라 줄이 나뉜 채 남아 있는 상태입니다.</li>
+<li><b>라이선스:</b> PyMuPDF는 AGPL-3.0과 상용 라이선스의 이중 라이선스입니다. 코드를 배포하거나 서비스로 운영하려면 조건을 확인해야 합니다. pypdf는 BSD-3-Clause입니다.</li>
+</ul>
+
+<h2>이 결정이 뒤집히는 조건</h2>
+<ul>
+<li>같은 검색 조건의 자체 평가에서 다른 파서 기반이 확실히 앞서면 바꿉니다.</li>
+<li>화살표·예시·들여쓰기 줄을 좌표로도 가르기 어려우면, pdfminer.six의 줄 분석 설정을 시험합니다.</li>
+<li>표가 계속 깨지면 본문은 두고 표 추출기만 바꿔 봅니다.</li>
+<li>AGPL 조건을 받아들일 수 없으면 pypdf부터 시험합니다.</li>
+</ul>
+<p class="muted">로컬 실행, OCR·VLM 사용 안 함. 클라우드 파서는 비교에 없습니다. 근거 파일: lab/parsers/results.json, v0_check.json.</p>
+<div id="tip"></div>
+<script>
+// [이름, 이미 정답, 단서 맞음, 틀림·못 찾음]
+const rows=[["pdfminer.six",97,0,0],["PyMuPDF",0,97,0],["pypdf",0,97,0],["pypdfium2",2,86,9],["kordoc",85,5,7],
+["pdfplumber",0,52,45],["OpenDataLoader (줄바꿈 유지)",0,51,46],["pymupdf4llm",33,6,58],["OpenDataLoader (기본)",39,0,58],["Docling",39,0,58],["MarkItDown",26,1,70]];
+const keys=[["done","이미 정답"],["clue","단서 맞음"],["lost","틀림·못 찾음"]];
+const chart=document.getElementById("chart"),tip=document.getElementById("tip");
+for(const [name,...v] of rows){
+  const row=document.createElement("div");row.className="row";
+  const label=document.createElement("div");label.className="name";label.textContent=name;
+  if(name==="PyMuPDF")label.style.fontWeight=700;
+  const bar=document.createElement("div");bar.className="bar";
+  v.forEach((n,i)=>{if(!n)return;const s=document.createElement("div");s.className="seg";s.style.flex=n+" 1 0";s.style.background=`var(--${keys[i][0]})`;
+    s.addEventListener("pointermove",e=>{tip.textContent=`${name} · ${keys[i][1]} ${n}/97`;tip.style.display="block";
+      tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(e.clientY+14)+"px"});
+    s.addEventListener("pointerleave",()=>tip.style.display="none");bar.append(s)});
+  const nums=document.createElement("div");nums.className="nums";
+  nums.textContent=v.map((n,i)=>n?`${keys[i][1]} ${n}`:"").filter(Boolean).join(" · ");
+  row.append(label,bar,nums);chart.append(row);
+}
+document.getElementById("data").innerHTML='<tr><th>파서 (10쪽, 97곳)</th>'+keys.map(k=>`<th class="n">${k[1]}</th>`).join("")+'</tr>'+
+  rows.map(([n,...v])=>`<tr${n==="PyMuPDF"?' class="pick"':""}><td>${n}</td>${v.map(x=>`<td class="n">${x}</td>`).join("")}</tr>`).join("");
+</script>
+</main>

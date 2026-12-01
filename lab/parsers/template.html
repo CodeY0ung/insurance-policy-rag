@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 파서 맞대결 — 보험약관 10쪽</title>
+<style>
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#f4f5f7;color:#1c1e21;font-size:14px}
+ nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#1f2a44}
+ nav button{border:0;border-radius:6px;padding:7px 14px;background:#33436b;color:#fff;font:inherit;cursor:pointer}
+ nav button.on{background:#fff;color:#1f2a44;font-weight:bold}
+ section.tab{display:none;padding:14px} section.tab.on{display:block}
+ table.grid{border-collapse:collapse;background:#fff;width:100%}
+ .grid th,.grid td{border:1px solid #d9dce1;padding:7px 9px;text-align:right;vertical-align:top}
+ .grid th{background:#eef0f4} .grid td:first-child,.grid th:first-child{text-align:left}
+ .grid td.l{text-align:left}
+ .grid th.sort{cursor:pointer}
+ .best{background:#dcf5e3;font-weight:bold}
+ .scroll{overflow-x:auto}
+ .note{background:#fff8e1;border:1px solid #ffe08a;border-radius:6px;padding:10px 14px;line-height:1.7;margin-bottom:12px}
+ .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+ .chip{border:1px solid #b9bfca;border-radius:999px;background:#fff;padding:4px 12px;cursor:pointer;font:inherit}
+ .chip.on{background:#2f5bd3;border-color:#2f5bd3;color:#fff}
+ .cols{display:flex;gap:8px;overflow-x:auto;height:calc(100vh - 175px);min-height:420px}
+ .col{flex:1 0 380px;background:#fff;border:1px solid #d9dce1;border-radius:6px;overflow:auto}
+ .col.original{flex:0 0 520px;position:sticky;left:0;z-index:2}
+ .col h3{position:sticky;top:0;margin:0;padding:8px 10px;background:#fff;border-bottom:1px solid #eee;font-size:14px}
+ .col h3 small{display:block;font-weight:normal;color:#667}
+ .col img{width:100%;display:block}
+ pre{margin:0;padding:10px;white-space:pre-wrap;word-break:break-all;font-size:12.5px;line-height:1.65}
+ mark.bad{background:#ffc2c2;outline:1px solid #d33} mark.good{background:#c9f0d3}
+ iframe{width:100%;border:0;height:520px;background:#fff}
+ details{background:#fff;border:1px solid #d9dce1;border-radius:6px;padding:8px 12px;margin-bottom:8px}
+ summary{cursor:pointer;font-weight:bold}
+ details pre{background:#f6f8fa;border-radius:4px;max-height:420px;overflow:auto}
+ a{color:#2456c9;word-break:break-all}
+</style></head><body>
+<nav id="nav"></nav>
+<section class="tab" id="summary"></section>
+<section class="tab" id="pages"></section>
+<section class="tab" id="tables"></section>
+<section class="tab" id="runs"></section>
+<section class="tab" id="research"></section>
+<script>
+const D = __DATA__;
+const names = Object.keys(D.results);
+const $ = id => document.getElementById(id);
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v; else if (k.startsWith("on")) node[k] = v; else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c !== null && c !== undefined) node.append(c);
+  return node;
+}
+const TABS = [["summary", "① 한눈에 비교"], ["pages", "② 쪽별 출력"], ["tables", "③ 표 비교"], ["runs", "④ 실행 코드·로그"], ["research", "⑤ 조사 순위·전체 목록"]];
+function openTab(id) {
+  for (const [t] of TABS) { $(t).classList.toggle("on", t === id); $("nav-" + t).classList.toggle("on", t === id); }
+  history.replaceState(null, "", "#" + id);
+  window.scrollTo(0, 0);
+}
+for (const [id, label] of TABS) $("nav").append(el("button", { id: "nav-" + id, onclick: () => openTab(id) }, label));
+
+/* ① 요약 */
+const T = D.totals;
+const COLUMNS = [
+  ["단어 이음 성공", m => m.joined, "max", m => `${m.joined} / ${T.mid}`],
+  ["단어에 공백 끼움", m => m.space, "min"],
+  ["단어에 줄바꿈 남음", m => m.newline, "min"],
+  ["못 찾음 (단어 중간)", m => m.missing_mid, "min"],
+  ["띄어쓰기 유지", m => m.kept, "max", m => `${m.kept} / ${T.boundary}`],
+  ["두 단어가 붙음", m => m.glued, "min"],
+  ["못 찾음 (단어 경계)", m => m.missing_boundary, "min"],
+  ["조 제목이 줄 앞에 있음", m => m.headings, "max", m => `${m.headings} / ${T.headings}`],
+  ["제목과 본문이 붙음", m => m.heading_glued, "min", m => `${m.heading_glued} / ${T.heading_pairs}`],
+  ["둥근 따옴표 보존", m => m.curly, "max", m => `${m.curly} / ${T.curly}`],
+  ["p.78 '보험가입금액의' 등장 (원본 대비)", m => m.amount, null, m => `${m.amount} / ${T.amount}` + (m.amount > T.amount ? " (중복)" : "")],
+  ["바닥글 남은 쪽", m => m.footer, null],
+];
+function renderSummary(sortIndex = null) {
+  const box = $("summary"); box.innerHTML = "";
+  const note = el("div", { class: "note" });
+  note.innerHTML = `<b>읽는 법</b> — 같은 10쪽(${D.pages.join(", ")}쪽)을 각 파서의 <b>기본 설정</b>으로 실행했습니다. OCR·VLM 끔, CPU.<br>
+  <b>단어 이음</b>: PDF 줄 끝에 공백이 없는 자동 줄바꿈(단어 중간) ${T.mid}곳을 붙였는가. <b>띄어쓰기 유지</b>: 줄 끝에 공백이 있는 ${T.boundary}곳을 띄었는가.<br>
+  <b>못 찾음</b>은 앞뒤 6글자를 출력에서 연속으로 찾지 못한 경우입니다. 표 기호가 끼었거나 순서가 바뀌었거나 글자가 달라진 것일 수 있습니다.<br>
+  <b>주의</b>: 10쪽짜리 표본이며 검색 성능을 잰 것이 아닙니다. 판정에서는 따옴표 모양·&amp;lt; 표기·Markdown 제목 기호의 차이를 무시합니다. '둥근 따옴표 보존'과 '바닥글'은 좋고 나쁨이 용도에 따라 달라집니다. 같은 쪽에 두 번 나오는 문구는 판정에서 뺐습니다. 조 제목은 왼쪽 여백에서 시작하는 것만 셉니다. 열 제목을 누르면 정렬됩니다.`;
+  box.append(note);
+  const head = el("tr", {}, el("th", {}, "파서"));
+  COLUMNS.forEach((c, i) => head.append(el("th", { class: "sort", onclick: () => renderSummary(i) }, c[0] + (i === sortIndex ? " ▾" : ""))));
+  head.append(el("th", { class: "sort", onclick: () => renderSummary(-1) }, "초/쪽" + (sortIndex === -1 ? " ▾" : "")));
+  const table = el("table", { class: "grid" }, head);
+  const speed = n => D.results[n].seconds ?? Infinity;
+  const order = [...names].sort((a, b) => {
+    const ma = D.results[a].metrics, mb = D.results[b].metrics;
+    if (sortIndex === null) return 0;
+    if (sortIndex === -1) return speed(a) - speed(b);
+    if (!ma || !mb) return !ma - !mb;
+    const [, get, direction] = COLUMNS[sortIndex];
+    return direction === "min" ? get(ma) - get(mb) : get(mb) - get(ma);
+  });
+  const valid = names.filter(n => D.results[n].metrics);
+  const best = COLUMNS.map(([, get, dir]) => dir ? Math[dir](...valid.map(n => get(D.results[n].metrics))) : null);
+  for (const name of order) {
+    const r = D.results[name], m = r.metrics;
+    const row = el("tr", {}, el("td", {}, el("b", {}, name), el("br"), el("small", {}, r.version + " · " + r.settings)));
+    if (!m) row.append(el("td", { colspan: COLUMNS.length, class: "l" }, "표 전용 도구라 본문 지표 없음 → ③ 표 비교에서 확인"));
+    else COLUMNS.forEach(([, get, dir, show], i) => row.append(el("td", dir && get(m) === best[i] ? { class: "best" } : {}, String(show ? show(m) : get(m)))));
+    row.append(el("td", {}, r.seconds === null ? "-" : r.seconds.toFixed(3)));
+    table.append(row);
+  }
+  box.append(el("div", { class: "scroll" }, table));
+  box.append(el("p", {}, "속도: 첫 실행 준비 시간은 제외. OpenDataLoader는 10쪽 일괄 실행(Java 시작 포함)의 평균이라 재는 방식이 다릅니다."));
+}
+
+/* 공통 선택 막대 */
+let page = D.pages.includes(38) ? 38 : D.pages[0];
+const selected = new Set(["PyMuPDF", "pdfplumber", "Docling"]);
+let marking = true;
+function pageBar(redraw) {
+  const bar = el("div", { class: "bar" }, el("b", {}, "쪽"));
+  for (const p of D.pages) bar.append(el("button", { class: "chip" + (p === page ? " on" : ""), onclick: () => { page = p; redraw(); } }, String(p)));
+  return bar;
+}
+function original() {
+  return el("div", { class: "col original" }, el("h3", {}, "원본 p." + page),
+    el("img", { src: "data:image/png;base64," + D.images[page], alt: "원본 " + page + "쪽" }));
+}
+
+/* ② 쪽별 출력 */
+function highlighted(text, checks) {
+  const normalizedQuotes = text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+  const spans = [];
+  for (const c of checks) {
+    if (c.verdict.startsWith("missing")) continue;
+    const pattern = c.pattern.replace(/"/g, '(?:"|&quot;)').replace(/\\s\*/g, "(?:\\s|<br>)*");
+    const match = new RegExp(pattern).exec(normalizedQuotes);
+    if (match && match[0].length) spans.push([match.index, match.index + match[0].length, c.verdict === "joined" || c.verdict === "kept"]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  const pre = el("pre"); let at = 0;
+  for (const [start, end, good] of spans) {
+    if (start < at) continue;
+    pre.append(text.slice(at, start), el("mark", { class: good ? "good" : "bad" }, text.slice(start, end)));
+    at = end;
+  }
+  pre.append(text.slice(at));
+  return pre;
+}
+const VERDICT = { joined: "정상 이음", space: "공백 끼움", newline: "줄바꿈 남음", missing_mid: "못 찾음", kept: "띄어쓰기 유지", glued: "붙어 버림", missing_boundary: "못 찾음" };
+function renderPages() {
+  const box = $("pages"); box.innerHTML = "";
+  box.append(pageBar(renderPages));
+  const bar = el("div", { class: "bar" }, el("b", {}, "파서"));
+  for (const n of names) bar.append(el("button", { class: "chip" + (selected.has(n) ? " on" : ""), onclick: () => { selected.has(n) ? selected.delete(n) : selected.add(n); renderPages(); } }, n));
+  bar.append(el("button", { class: "chip", onclick: () => { names.forEach(n => selected.add(n)); renderPages(); } }, "전체 선택"),
+    el("button", { class: "chip" + (marking ? " on" : ""), onclick: () => { marking = !marking; renderPages(); } }, "줄 잇기 판정 색칠"));
+  box.append(bar);
+  box.append(el("div", { class: "bar" }, el("mark", { class: "good" }, "초록: 올바름"), el("mark", { class: "bad" }, "빨강: 단어가 끊기거나 붙음"), el("span", {}, "· 열은 좌우로 스크롤합니다.")));
+  const cols = el("div", { class: "cols" }, original());
+  for (const n of names.filter(n => selected.has(n))) {
+    const v = D.results[n].pages[page] || { text: null };
+    const checks = v.checks || [];
+    const wrong = checks.filter(c => ["space", "newline", "glued"].includes(c.verdict));
+    const sub = (v.seconds != null ? v.seconds.toFixed(3) + "초" : "-") + (v.text != null ? ` · ${v.text.length.toLocaleString()}자 · 잘못 이은 곳 ${wrong.length}/${checks.length}` : "");
+    const col = el("div", { class: "col" }, el("h3", {}, n, el("small", {}, sub)));
+    if (wrong.length) {
+      const list = el("pre", {}, wrong.map(c => `${VERDICT[c.verdict]}: 원문 ${c.label} → 출력 ${JSON.stringify(c.got)}`).join("\n"));
+      col.append(el("details", {}, el("summary", {}, "틀린 곳 " + wrong.length + "개 보기"), list));
+    }
+    if (v.error) col.append(el("pre", {}, v.error));
+    else if (v.text == null) col.append(el("pre", {}, "본문 출력 없음 (표 전용 도구) → ③ 표 비교"));
+    else col.append(marking ? highlighted(v.text, checks) : el("pre", {}, v.text));
+    cols.append(col);
+  }
+  box.append(cols);
+}
+
+/* ③ 표 비교: 파서가 만든 HTML 은 스크립트·외부 요청을 막은 iframe 안에서만 그린다 */
+function frame(html) {
+  const f = el("iframe", { sandbox: "" });
+  f.srcdoc = `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>body{margin:6px;font:12px/1.5 'Malgun Gothic'}table{border-collapse:collapse;margin-bottom:14px}td,th{border:1px solid #99a;padding:4px 6px;vertical-align:top}</style>${html}`;
+  return f;
+}
+function renderTables() {
+  const box = $("tables"); box.innerHTML = "";
+  box.append(pageBar(renderTables));
+  box.append(el("div", { class: "note" }, "파서가 만든 표를 그대로 그렸습니다. 78·13쪽부터 보세요. 원본에 표가 없는 38쪽에서 표가 나오면 잘못 검출한 것입니다. 텍스트 전용 라이브러리의 목록은 비어 있습니다."));
+  const cols = el("div", { class: "cols" }, original());
+  const empty = [];
+  for (const n of names) {
+    const tables = D.results[n].pages[page]?.tables || [];
+    if (!tables.length) { empty.push(n); continue; }
+    cols.append(el("div", { class: "col" }, el("h3", {}, n, el("small", {}, "표 " + tables.length + "개")), frame(tables.join(""))));
+  }
+  box.append(el("p", {}, "이 쪽에서 표 결과가 없는 파서: " + (empty.join(", ") || "없음")), cols);
+}
+
+/* ④ 실행 */
+function renderRuns() {
+  const box = $("runs");
+  box.append(el("div", { class: "note" }, "파서를 실제로 호출한 코드와 p.38 출력 예시입니다. 전체 코드: lab/parsers/run_all.py, kordoc: lab/parsers/node/run_kordoc.mjs"));
+  for (const n of names) {
+    const r = D.results[n], sample = r.pages[38] || {};
+    const errors = [r.error, ...Object.values(r.pages).map(p => p.error)].filter(Boolean);
+    const done = Object.values(r.pages).filter(p => !p.error).length;
+    const info = `버전 ${r.version}\n설정: ${r.settings}\n성공 ${done}/${D.pages.length}쪽, 오류 ${errors.length}건` + (r.warmup != null ? `\n첫 준비 시간(import·로딩·1쪽): ${r.warmup.toFixed(1)}초` : "") + (r.time_note ? "\n" + r.time_note : "");
+    const example = sample.text != null ? sample.text.slice(0, 900) : (sample.tables || []).join("\n").slice(0, 900) || "(이 쪽에서 출력 없음)";
+    box.append(el("details", {}, el("summary", {}, `${n} — 성공 ${done}/${D.pages.length}쪽`), el("pre", {}, info), el("b", {}, "실행 코드"), el("pre", {}, r.code), el("b", {}, "p.38 출력 예시 (앞 900자)"), el("pre", {}, example), errors.length ? el("pre", {}, errors.join("\n")) : null));
+  }
+}
+
+/* ⑤ 조사 */
+function renderResearch() {
+  const box = $("research");
+  box.append(el("div", { class: "note" }, "아래 점수는 웹 조사와 모델 판단으로 매긴 시험 우선순위입니다. ①의 실측값이 반영되어 있지 않습니다."));
+  for (const [i, r] of D.research.entries()) {
+    const list = el("ul");
+    for (const e of r.evidence) {
+      const link = /^https?:\/\//.test(e.url) ? el("a", { href: e.url, target: "_blank", rel: "noreferrer" }, e.url) : el("span", {}, e.url);
+      list.append(el("li", {}, `[신뢰 ${e.cred}] ${e.source_type} · ${e.date}`, el("br"), e.claim, el("br"), link));
+    }
+    box.append(el("details", {}, el("summary", {}, `${i + 1}. ${r.name} — 우선순위 ${r.priority} (적합도 ${r.fit}, 근거 ${r.confidence})`), el("p", {}, "강점: " + r.strengths), el("p", {}, "위험: " + r.risks), list));
+  }
+  const label = { shortlist: "검증·채점", later: "후순위", excluded: "제외" };
+  const table = el("table", { class: "grid" }, el("tr", {}, ...["파서", "상태", "분류", "설명", "이유"].map(h => el("th", {}, h))));
+  for (const key of Object.keys(label)) for (const p of D.all.filter(p => p.status === key))
+    table.append(el("tr", {}, el("td", {}, p.name), ...[label[p.status], p.category, p.one_line, p.reason].map(v => el("td", { class: "l" }, v))));
+  box.append(el("h3", {}, `전체 목록 ${D.all.length}개`), table);
+}
+
+renderSummary(); renderPages(); renderTables(); renderRuns(); renderResearch();
+openTab(TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : "summary");
+</script></body></html>

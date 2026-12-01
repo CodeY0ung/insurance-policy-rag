@@ -1,0 +1,126 @@
+{
+ "ten_pages": {
+  "PyMuPDF": {
+   "mid_clue": 58,
+   "boundary_clue": 39
+  },
+  "pdfplumber": {
+   "mid_clue": 52,
+   "boundary_wrong": 36,
+   "missing": 9
+  },
+  "pypdfium2": {
+   "mid_wrong": 2,
+   "mid_clue": 56,
+   "boundary_clue": 30,
+   "boundary_done": 2,
+   "boundary_wrong": 7
+  },
+  "pdfminer.six": {
+   "mid_done": 58,
+   "boundary_done": 39
+  },
+  "pypdf": {
+   "mid_clue": 58,
+   "boundary_clue": 39
+  },
+  "pymupdf4llm": {
+   "mid_wrong": 50,
+   "boundary_done": 33,
+   "missing": 2,
+   "mid_clue": 6,
+   "boundary_wrong": 6
+  },
+  "MarkItDown": {
+   "mid_clue": 1,
+   "missing": 67,
+   "mid_done": 14,
+   "boundary_done": 12,
+   "boundary_wrong": 3
+  },
+  "Docling": {
+   "mid_wrong": 58,
+   "boundary_done": 39
+  },
+  "OpenDataLoader": {
+   "mid_wrong": 58,
+   "boundary_done": 39
+  },
+  "kordoc": {
+   "mid_wrong": 5,
+   "mid_done": 48,
+   "mid_clue": 5,
+   "boundary_done": 37,
+   "boundary_wrong": 2
+  },
+  "OpenDataLoader (줄바꿈 유지)": {
+   "mid_clue": 47,
+   "mid_wrong": 11,
+   "boundary_clue": 4,
+   "boundary_wrong": 35
+  }
+ },
+ "full": {
+  "pages": 294,
+  "gold_mid": 1765,
+  "gold_boundary": 1203,
+  "parsers": {
+   "PyMuPDF": {
+    "seconds": 0.30463510006666183,
+    "errors": [],
+    "blank_pages": 9,
+    "clue": {
+     "mid_clue": 1757,
+     "boundary_clue": 1203,
+     "mid_wrong": 8
+    }
+   },
+   "pypdf": {
+    "seconds": 28.892563100205734,
+    "errors": [],
+    "blank_pages": 9,
+    "clue": {
+     "mid_clue": 1732,
+     "boundary_clue": 1200,
+     "boundary_done": 3,
+     "mid_wrong": 9,
+     "missing": 24
+    },
+    "pages_with_different_chars": 7,
+    "different_pages_sample": [
+     90,
+     157,
+     194,
+     195,
+     196,
+     265,
+     266
+    ]
+   },
+   "pypdfium2": {
+    "seconds": 2.665969500085339,
+    "errors": [],
+    "blank_pages": 9,
+    "clue": {
+     "mid_clue": 1732,
+     "boundary_wrong": 855,
+     "boundary_clue": 333,
+     "boundary_done": 14,
+     "mid_wrong": 9,
+     "missing": 25
+    },
+    "pages_with_different_chars": 8,
+    "different_pages_sample": [
+     82,
+     90,
+     157,
+     194,
+     195,
+     196,
+     265,
+     266
+    ]
+   }
+  }
+ }
+}
