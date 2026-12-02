@@ -74,8 +74,8 @@ class TreePipeline(pipeline.Pipeline):
         self.texts = []
         for unit in tree.units(self.options["table_rows"]):
             name = build_eval.short_name(unit["rider"])
-            windows = [{"text": w["text"], "rider": w["rider"], "page": w["page"],
-                        "scored": f"[{w['path'] if self.options['path_prefix'] else name}]\n{w['text']}"}
+            windows = [{"text": w["text"], "rider": w["rider"], "page": w["page"], "shown": w.get("shown", w["text"]),
+                        "scored": f"[{w['path'] if self.options['path_prefix'] else name}]\n{w.get('shown', w['text'])}"}
                        for w in unit["windows"]]
             self.chunks.append({"kind": unit["kind"], "rider": unit["rider"], "page": unit["page"], "windows": windows})
             self.texts.append(f"[{unit['path'] if self.options['path_prefix'] else name}]\n{unit['body']}")

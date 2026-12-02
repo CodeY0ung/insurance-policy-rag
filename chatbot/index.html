@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>치아보험 약관 안내</title>
+<style>
+:root{
+  --navy:#16284d;--blue:#2457c5;--blue-soft:#e6edfb;--ground:#edf1f6;--paper:#fffdf7;--paper-edge:#e3dcc8;
+  --ink:#1c2433;--sub:#5b6678;--line:#d5dce7;--mark:#ffe68a;--warn:#a4500b;--warn-bg:#fff1e0;--ok:#1d7a52;
+  --sans:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Batang","BatangChe",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:baseline;gap:14px}
+.top strong{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.top span{font-size:14px;opacity:.72}
+.hero{background:linear-gradient(180deg,var(--navy) 0,var(--navy) 62%,var(--ground) 62%);padding:0 28px}
+.hero .in{max-width:1180px;margin:0 auto;padding:30px 0 0}
+.hero h1{margin:0 0 6px;color:#fff;font-size:34px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
+.hero p{margin:0 0 26px;color:#c8d3ec;font-size:16px}
+.ask{background:#fff;border-radius:14px;padding:18px 20px 16px;box-shadow:0 10px 30px rgba(22,40,77,.18)}
+.ask label{display:block;font-size:14px;color:var(--sub);margin-bottom:8px}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:10px;color:var(--ink)}
+.row input:focus{outline:none;border-color:var(--blue)}
+.row button{font:inherit;font-size:18px;font-weight:700;padding:0 34px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer}
+.row button:hover{background:#1c47a6}
+.row button:disabled{background:#8fa4d6;cursor:wait}
+button:focus-visible,.chip:focus-visible,.ref:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.chips small{color:var(--sub);font-size:14px;margin-right:2px}
+.chip{font:inherit;font-size:15px;padding:6px 13px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+main{max-width:1180px;margin:0 auto;padding:26px 28px 70px}
+.result{display:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px;align-items:start}
+.result.on{display:grid}
+.qline{grid-column:1/-1;margin:2px 0 -6px;font-size:15px;color:var(--sub)}
+.qline b{color:var(--ink);font-weight:600}
+.answer h2,.docs h2{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--sub);letter-spacing:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.box .text{font-size:19px;line-height:1.8;white-space:pre-wrap;word-break:keep-all}
+.box.hold{background:var(--warn-bg);border-color:#efc79b}
+.box.hold .text{color:var(--warn);font-weight:600}
+.holdnote{margin-top:10px;font-size:15px;color:var(--sub)}
+.ref{display:inline-block;vertical-align:1px;margin:0 2px;padding:0 7px;font:700 13px/22px var(--sans);color:var(--blue);background:var(--blue-soft);border:0;border-radius:6px;cursor:pointer}
+.ref:hover{background:var(--blue);color:#fff}
+.basis{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.basis h3{margin:0 0 8px;font-size:14px;color:var(--sub);font-weight:700}
+.basis li{list-style:none;margin:6px 0;font-size:15px;color:var(--sub)}
+.basis ul{margin:0;padding:0}
+.verify{margin-left:6px;font-size:13px;font-weight:600}
+.verify.ok{color:var(--ok)}.verify.no{color:var(--warn)}
+.notice{margin-top:18px;font-size:13.5px;color:var(--sub);line-height:1.6}
+.docs{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}
+.sheet{background:var(--paper);border:1px solid var(--paper-edge);border-radius:4px;box-shadow:0 2px 0 var(--paper-edge),0 10px 22px rgba(60,50,20,.08);margin:0 0 16px;scroll-margin-top:16px}
+.sheet.flash{box-shadow:0 0 0 3px var(--blue),0 10px 22px rgba(60,50,20,.1)}
+.sheet header{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--paper-edge);font-size:13.5px;color:#7a6f52}
+.sheet header b{color:#4b4328;font-weight:700}
+.sheet .body{padding:16px 20px 20px;font:15.5px/1.95 var(--serif);color:#2b2618;white-space:pre-wrap;word-break:keep-all}
+.sheet mark{background:var(--mark);color:inherit;padding:1px 0}
+.sheet.cited header{background:#fbf3d6}
+.skel{display:none}.skel.on{display:block}
+.skel div{height:14px;margin:12px 0;border-radius:7px;background:linear-gradient(90deg,#e4e9f1 0,#f2f5fa 50%,#e4e9f1 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.wait{display:none;margin:24px 0;color:var(--sub)}
+.wait.on{display:block}
+.err{color:var(--warn);font-weight:600}
+@media (max-width:860px){.result.on{grid-template-columns:1fr}.docs{position:static;max-height:none}.hero h1{font-size:26px}.row{flex-direction:column}.row button{padding:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skel div{animation:none}}
+</style></head><body>
+<div class="top"><div class="in"><strong>치아보험 약관 안내</strong><span>약관 원문에서 근거를 찾아 답합니다</span></div></div>
+<div class="hero"><div class="in">
+  <h1>궁금한 내용을 물어보세요.<br>약관 원문과 함께 알려 드립니다.</h1>
+  <p>답에 쓴 조항은 오른쪽에 약관 쪽 그대로 보여 드립니다. 약관에 없는 내용은 답하지 않습니다.</p>
+  <form class="ask" id="f">
+    <label for="q">질문</label>
+    <div class="row"><input id="q" maxlength="300" autocomplete="off" placeholder="예: 임플란트는 몇 개까지 보험금을 받을 수 있나요?" autofocus><button id="b" type="submit">약관에서 찾기</button></div>
+    <div class="chips"><small>자주 묻는 질문</small>
+      <button type="button" class="chip">임플란트 보험금은 몇 개까지 받을 수 있나요?</button>
+      <button type="button" class="chip">보험금을 청구할 때 필요한 서류는 무엇인가요?</button>
+      <button type="button" class="chip">보험료를 못 내면 계약이 해지되나요?</button>
+      <button type="button" class="chip">가입 후 언제부터 보장이 시작되나요?</button>
+    </div>
+  </form>
+</div></div>
+<main>
+  <div class="wait" id="wait" role="status">약관을 찾고 있습니다. 처음 질문은 30초쯤 걸릴 수 있습니다.<div class="skel on"><div style="width:86%"></div><div style="width:94%"></div><div style="width:70%"></div></div></div>
+  <section class="result" id="res" aria-live="polite">
+    <p class="qline" id="qline"></p>
+    <div class="answer"><h2>답변</h2><div class="box" id="abox"></div><p class="notice">이 답변은 약관 원문을 바탕으로 한 안내입니다. 보험금 지급 여부의 최종 판단은 보험회사의 심사에 따르며, 정확한 확인은 약관 전문과 고객센터를 이용해 주세요.</p></div>
+    <div class="docs"><h2 id="dh">찾은 약관 원문</h2><div id="sheets"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),f=$('f'),q=$('q'),b=$('b');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function highlight(node,text,quote){
+  const chars=[...quote.replace(/\s+/g,'')];
+  if(chars.length<4){node.textContent=text;return false}
+  const m=new RegExp(chars.map(esc).join('\\s*')).exec(text);
+  if(!m){node.textContent=text;return false}
+  node.append(document.createTextNode(text.slice(0,m.index)));
+  node.append(el('mark','',m[0]));
+  node.append(document.createTextNode(text.slice(m.index+m[0].length)));
+  return true}
+function withRefs(box,text){
+  text.split(/(\[\d+\])/).forEach(p=>{const m=/^\[(\d+)\]$/.exec(p);
+    if(m){const r=el('button','ref',m[1]);r.type='button';r.title='약관 원문 보기';r.onclick=()=>go(+m[1]);box.append(r)}else box.append(document.createTextNode(p))})}
+function go(n){const s=$('sheet'+n);if(!s)return;s.scrollIntoView({block:'start'});s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),1400)}
+async function run(text){
+  q.value=text;b.disabled=true;$('res').classList.remove('on');$('wait').classList.add('on');
+  try{
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:text})});
+    const d=await r.json();$('wait').classList.remove('on');$('res').classList.add('on');
+    $('qline').replaceChildren(document.createTextNode('질문 '),el('b','',text));
+    const box=$('abox');box.replaceChildren();box.className='box'+(d.abstained?' hold':'');
+    const sheets=$('sheets');sheets.replaceChildren();
+    if(d.error){box.append(el('div','err',d.error));return}
+    const t=el('div','text');withRefs(t,d.answer);box.append(t);
+    if(d.abstained)box.append(el('p','holdnote','찾은 약관 중에 이 질문에 답할 근거가 없어 답변을 보류했습니다. 질문을 구체적으로 바꾸거나 고객센터에 문의해 주세요.'));
+    const quotes={};d.citations.forEach(c=>{(quotes[c.number]=quotes[c.number]||[]).push(c)});
+    if(d.citations.length){const w=el('div','basis');w.append(el('h3','','답변에 사용한 약관 문장'));const ul=el('ul');
+      d.citations.forEach(c=>{const li=el('li','',`[${c.number}] ${c.rider||''} ${c.page?c.page+'쪽':''}`);
+        const v=el('span','verify '+(c.quote_ok?'ok':'no'),c.quote_ok?'원문 일치':'원문과 다름, 직접 확인');li.append(v);ul.append(li)});
+      w.append(ul);box.append(w)}
+    d.sources.forEach(s=>{const cited=!!quotes[s.number];const sh=el('article','sheet'+(cited?' cited':''));sh.id='sheet'+s.number;
+      const h=el('header');const l=el('span');l.append(el('b','',`[${s.number}] ${s.rider}`));h.append(l,el('span','',`${s.page}쪽`+(cited?' · 답변에 인용':'')));
+      const body=el('div','body');
+      if(cited){let done=false;const first=quotes[s.number][0];done=highlight(body,s.text,first.quote);if(!done)body.textContent=s.text}else body.textContent=s.text;
+      sh.append(h,body);sheets.append(sh)});
+    $('dh').textContent=`찾은 약관 원문 ${d.sources.length}건`;
+    window.scrollTo({top:$('res').offsetTop-20,behavior:'smooth'});
+  }catch(e){$('wait').classList.remove('on');$('res').classList.add('on');$('abox').replaceChildren(el('div','err','서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'));$('sheets').replaceChildren()}
+  finally{b.disabled=false}}
+f.onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t)run(t)};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>run(c.textContent));
+</script></body></html>

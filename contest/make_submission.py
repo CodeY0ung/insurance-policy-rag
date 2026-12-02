@@ -6,6 +6,7 @@
 """
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -89,7 +90,7 @@ def llm_reorder(rows, model):
     import llm_rerank
     path = CONTEST / "cache" / f"llm_rerank_{model}.json"
     cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    lock, state = threading.Lock(), {"calls": 0, "failed": 0, "changed": 0}
+    lock, state = threading.Lock(), {"calls": 0, "failed": 0, "changed": 0, "errors": {}}
 
     def one(pair):
         row, found = pair
@@ -100,10 +101,13 @@ def llm_reorder(rows, model):
         if ranking is None:
             for attempt in range(2):
                 try:
-                    ranking = llm_rerank.headless(text, model)
+                    ranking = (llm_rerank.api if os.environ.get("LLM_BACKEND") == "api" else llm_rerank.headless)(text, model)
                     break
-                except Exception:  # 시간 초과, 형식 오류 등. 내용은 출력하지 않는다
+                except Exception as error:  # 시간 초과, 형식 오류 등. 오류의 종류만 센다(질문·응답 내용은 출력하지 않는다)
                     ranking = None
+                    with lock:
+                        kind = type(error).__name__
+                        state["errors"][kind] = state["errors"].get(kind, 0) + 1
             with lock:
                 state["calls"] += 1
                 state["failed"] += ranking is None
@@ -123,7 +127,10 @@ def llm_reorder(rows, model):
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(cache), encoding="utf-8")
     print(f"LLM 재정렬: 모델 {model}, 새 호출 {state['calls']}회, 응답 없음 {state['failed']}회, "
-          f"1위가 바뀐 질문 {state['changed']}개")
+          f"1위가 바뀐 질문 {state['changed']}개" + (f", 실패 원인 {state['errors']}" if state["errors"] else ""))
+    if llm_rerank.USAGE["calls"]:
+        print(f"API 사용량: 호출 {llm_rerank.USAGE['calls']}회, 입력 {llm_rerank.USAGE['input']:,} / 출력 "
+              f"{llm_rerank.USAGE['output']:,} 토큰")
     return result
 
 

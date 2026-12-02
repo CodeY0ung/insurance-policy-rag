@@ -42,7 +42,7 @@ ranking에 후보 번호를 빠짐없이 한 번씩 넣는다."""
 def prompt_of(row):
     parts = [f"질문: {row['question']}", "", "후보:"]
     for number, c in enumerate(row["candidates"], 1):
-        parts.append(f"<후보 번호=\"{number}\">\n{c['header']}\n{c['text']}\n</후보>")
+        parts.append(f"<후보 번호=\"{number}\">\n{c['header']}\n{c.get('shown', c['text'])}\n</후보>")
     return "\n".join(parts)
 
 
@@ -62,10 +62,39 @@ def headless(prompt, model):
     return reply["structured_output"]["ranking"]
 
 
+_client = None
+USAGE = {"input": 0, "output": 0, "calls": 0}  # API 호출의 누적 토큰 (비용 확인용)
+
+
+def api(prompt, model):
+    """Anthropic API 호출 (LLM_BACKEND=api). 키는 .env 또는 환경변수 ANTHROPIC_API_KEY에서 읽고 출력하지 않는다.
+    프롬프트(SYSTEM, 후보 형식)는 헤드리스와 같아 캐시를 공유한다. 정책상 거절에 대비해 서버 쪽 fallbacks를 켠다."""
+    global _client
+    import anthropic
+    from dotenv import load_dotenv
+    if _client is None:
+        load_dotenv(ROOT / ".env")
+        _client = anthropic.Anthropic()
+    common = dict(model=model, max_tokens=16000, system=SYSTEM, messages=[{"role": "user", "content": prompt}],
+                  output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}})
+    try:
+        response = _client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **common)
+    except anthropic.BadRequestError:  # 이 조합을 받지 않으면 fallbacks 없이
+        response = _client.messages.create(**common)
+    USAGE["input"] += response.usage.input_tokens
+    USAGE["output"] += response.usage.output_tokens
+    USAGE["calls"] += 1
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"중단: {response.stop_reason}")
+    body = next(b.text for b in response.content if b.type == "text")
+    return json.loads(body)["ranking"]
+
+
 def main(model="claude-opus-5-5", *names):
     names = names or list(SETS)
     top = os.environ.get("LLM_TOP", "10")  # Run 19: LLM_TOP=20이면 llm_candidates_top20.json
-    source = "llm_candidates.json" if top == "10" else f"llm_candidates_top{top}.json"
+    tag = os.environ.get("CAND_TAG", "")
+    source = f"llm_candidates{tag}.json" if top == "10" else f"llm_candidates_top{top}{tag}.json"
     candidates = json.loads((EVAL / "runs" / source).read_text(encoding="utf-8"))
     cache_path = ROOT / "contest" / "cache" / f"llm_rerank_{model}.json"
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
@@ -79,7 +108,7 @@ def main(model="claude-opus-5-5", *names):
         ranking = None
         for attempt in range(2):
             try:
-                ranking = headless(text, model)
+                ranking = (api if os.environ.get("LLM_BACKEND") == "api" else headless)(text, model)
                 break
             except (RuntimeError, subprocess.TimeoutExpired, ValueError) as error:
                 problem = str(error)[:200]
@@ -125,7 +154,7 @@ def main(model="claude-opus-5-5", *names):
               f"MRR@5 {b['mrr@5']:.4f} -> {a['mrr@5']:.4f} | Hit@1 {b['hit@1']:.4f} -> {a['hit@1']:.4f} | "
               f"Hit@5 {b['hit@5']:.4f} -> {a['hit@5']:.4f} | 차이 {sum(diff) / len(diff):+.4f} "
               f"[{low:+.4f}, {high:+.4f}] | 오름 {sum(d > 0 for d in diff)} / 내림 {sum(d < 0 for d in diff)}", flush=True)
-        out = EVAL / "runs" / (f"llm_rerank_{model}.json" if top == "10" else f"llm_rerank_{model}_top{top}.json")
+        out = EVAL / "runs" / (f"llm_rerank_{model}{tag}.json" if top == "10" else f"llm_rerank_{model}_top{top}{tag}.json")
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
         out.write_text(json.dumps({**old, **result}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"새 호출 {state['calls']}회, 실패 {state['failed']}회, {(time.perf_counter() - start) / 60:.1f}분")

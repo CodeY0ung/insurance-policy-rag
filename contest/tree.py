@@ -10,8 +10,10 @@
 """
 import hashlib
 import json
+import os
 import re
 import sys
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -25,6 +27,8 @@ import build_eval  # noqa: E402
 import scorer  # noqa: E402
 
 MAX_CHARS, MIN_CHARS = 500, 150
+# Run 25 (실험): RAG_STRIP=1이면 제출 창을 공백·문장부호(유니코드 분류 P)를 뺀 글자로 500자까지 채운다. 기호(S)는 남긴다.
+STRIP = os.environ.get("RAG_STRIP") == "1"
 PACK, SPLIT_OVER = 300, 350      # 항이 SPLIT_OVER자를 넘으면 호·목에서 나눠 PACK자까지 묶는다
 TINY = 60                        # 이보다 짧은 단위는 다음 단위에 붙인다
 FOOTER_TOP = 795                 # 이 높이 아래의 줄은 바닥글 (쪽 높이 842)
@@ -180,6 +184,18 @@ def parse_blocks():
     return [b for b in result if b["atoms"]]
 
 
+def squeeze(text):
+    """공백(줄바꿈 포함)과 문장부호(분류 P)를 뺀 글자. 채점의 정규화에서 어차피 지워지는 문자다 (NFKC는 하지 않는다)."""
+    return "".join(c for c in text if not c.isspace() and not unicodedata.category(c).startswith("P"))
+
+
+def wlen(block, i, j):
+    """제출 창의 길이 기준. 기본은 원문 글자 수, STRIP이면 공백·문장부호를 뺀 글자 수."""
+    if STRIP:
+        return sum(len(squeeze(a["text"])) for a in block["atoms"][i:j])
+    return length(block, i, j)
+
+
 def length(block, i, j):
     """블록의 i번째 줄부터 j번째 줄 앞까지를 줄바꿈으로 이은 길이."""
     return sum(len(a["text"]) for a in block["atoms"][i:j]) + max(0, j - i - 1)
@@ -227,13 +243,13 @@ def clause_units(block):
 def grow(block, i, j, order):
     """[i, j)에서 시작해 MAX_CHARS를 넘지 않는 동안 줄을 붙인다. order는 먼저 늘릴 방향."""
     n = len(block["atoms"])
-    while j - i > 1 and length(block, i, j) > MAX_CHARS:
+    while j - i > 1 and wlen(block, i, j) > MAX_CHARS:
         j -= 1
     if order == "center":
         turn, stuck = 1, 0
         while stuck < 2:
             a, b = (i, j + 1) if turn > 0 else (i - 1, j)
-            if 0 <= a and b <= n and length(block, a, b) <= MAX_CHARS:
+            if 0 <= a and b <= n and wlen(block, a, b) <= MAX_CHARS:
                 i, j, stuck = a, b, 0
             else:
                 stuck += 1
@@ -242,7 +258,7 @@ def grow(block, i, j, order):
     for direction in (("right", "left") if order == "forward" else ("left", "right")):
         while True:
             a, b = (i, j + 1) if direction == "right" else (i - 1, j)
-            if not (0 <= a and b <= n and length(block, a, b) <= MAX_CHARS):
+            if not (0 <= a and b <= n and wlen(block, a, b) <= MAX_CHARS):
                 break
             i, j = a, b
     return i, j
@@ -266,15 +282,21 @@ def path(block, line):
 def window(blocks_, b, i, j):
     block = blocks_[b]
     atoms = block["atoms"][i:j]
-    text = "\n".join(a["text"] for a in atoms)
-    if len(text) < MIN_CHARS and b + 1 < len(blocks_) and blocks_[b + 1]["rider"] == block["rider"]:
+    texts = [a["text"] for a in atoms]
+    size = (lambda t: len(squeeze(t))) if STRIP else len
+    joined = (lambda ts: "".join(squeeze(t) for t in ts)) if STRIP else (lambda ts: "\n".join(ts))
+    if size(joined(texts)) < MIN_CHARS and b + 1 < len(blocks_) and blocks_[b + 1]["rider"] == block["rider"]:
         # 블록 전체가 150자보다 짧으면 다음 블록의 앞부분을 이어 붙인다 (원문에서 연속한 줄)
         for atom in blocks_[b + 1]["atoms"]:
-            if len(text) + 1 + len(atom["text"]) > MAX_CHARS:
+            if size(joined(texts + [atom["text"]])) > MAX_CHARS:
                 break
-            text += "\n" + atom["text"]
-    return {"source": b, "start": i, "end": j, "rider": block["rider"], "page": atoms[0]["page"],
-            "text": text[:MAX_CHARS], "path": path(block, i)}
+            texts.append(atom["text"])
+    text = joined(texts)
+    result = {"source": b, "start": i, "end": j, "rider": block["rider"], "page": atoms[0]["page"],
+              "text": text[:MAX_CHARS], "path": path(block, i)}
+    if STRIP:
+        result["shown"] = "\n".join(texts)  # 순위 모델·LLM에게 보여 주는 읽을 수 있는 원문
+    return result
 
 
 def windows_for(blocks_, b, i, j):
