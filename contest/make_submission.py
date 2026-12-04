@@ -37,7 +37,8 @@ def retriever(name):
         config = json.loads(tuning.read_text(encoding="utf-8"))["selected"]
     elif name in ("tree", "tree_kure", "tree_kure40", "tree_kure40_both", "tree_kure40_arctic",
                   "tree_kure40_both_clean", "tree_kure40_arctic_bge", "tree_kure40_arctic_kurebase",
-                  "tree_kure40_arctic_mean", "tree_kure40_arctic_llm", "tree_kure40_arctic_llm20"):
+                  "tree_kure40_arctic_mean", "tree_kure40_arctic_llm", "tree_kure40_arctic_llm20", "tree_kure40_arctic_qlora"):
+        # Run 29: 후보 20개를 로컬 QLoRA 재정렬(Opus 없음)
         # Run 18: 단위 순위를 창 점수 평균으로 / Run 17: 상위 10개를 Claude(헤드리스)가 재정렬
         # Run 15: both + 안전망 청크 정제 / Run 16: arctic 교체 구성에서 리랭커만 bge-m3-ko 또는 KURE-base
         # Run 8의 G: 문서 트리 전체 구성 / Run 12: 리랭커만 KURE-Reranker-nano / Run 13: 방식별 후보 수 40
@@ -57,12 +58,26 @@ def retriever(name):
         depth = 40 if name.startswith("tree_kure40") else 20
         dense = {"tree_kure40_both": "both", "tree_kure40_arctic": "arctic", "tree_kure40_arctic_bge": "arctic",
                  "tree_kure40_arctic_kurebase": "arctic", "tree_kure40_arctic_mean": "arctic", "tree_kure40_arctic_llm": "arctic", "tree_kure40_arctic_llm20": "arctic",
+                 "tree_kure40_arctic_qlora": "arctic",
                  "tree_kure40_both_clean": "both"}.get(name, "e5")
         clean_net = name.endswith("_clean")
         system, cache = tree_pipeline.TreePipeline(depth=depth, dense=dense, clean_net=clean_net,
                                                     unit_score="mean" if name.endswith("_mean") else "best",
                                                     **options), {}
         print("설정: 문서 트리", options, "후보 수", depth, "벡터 검색", dense, "안전망 정제", clean_net)
+        if name.endswith("_qlora"):  # 온프레미스: nano 순서 상위 20 -> Qwen3-Reranker-4B + QLoRA 어댑터가 재정렬, 외부 전송 없음
+            import local_rerank
+            scores = local_rerank.disk_cache()
+            state = {"n": 0}
+
+            def find(question):
+                state["n"] += 1
+                result = local_rerank.reorder(question, system.search(question, local_rerank.TOP, cache), 5, scores)
+                if state["n"] % 25 == 0:
+                    local_rerank.save_cache(scores)
+                    print(f"  로컬 재정렬 {state['n']}문항", flush=True)
+                return result
+            return find
         if name.endswith(("_llm", "_llm20")):  # _llm20: Run 19, 재정렬 후보 20개
             top = 20 if name.endswith("_llm20") else LLM_TOP
             find = lambda question: system.search(question, top, cache)

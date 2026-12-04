@@ -1,0 +1,2692 @@
+[
+ {
+  "id": "m00",
+  "turns": [
+   {
+    "q": "보험료 내는 기간에 사고로 장해가 50% 넘게 남아서 보험료를 면제받았어. 나중에 보험이 갱신되면 갱신 보험료는 내야 해?",
+    "query": "보험료 내는 기간에 사고로 장해가 50% 넘게 남아서 보험료를 면제받았어. 나중에 보험이 갱신되면 갱신 보험료는 내야 해?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 보험료 면제 후 보험이 갱신되면 갱신계약의 보험료를 내셔야 합니다[1][2]. 다만 갱신 계약에서 장해 상태의 원인이 최초계약 보장개시일 이후 이미 보험료 납입을 면제받은 장해 원인과 동일하면 보험료 납입이 면제되지 않습니다[2]. 크라운치료보장특약A10 등 특약도 같은 기준이 적용됩니다[3][4][5].\n확인할 것: 이번 장해의 원인이 이전에 보험료 면제를 받은 장해 원인과 같은지, 그리고 해당 특약의 가입 여부를 고객님께 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11002,
+     "output": 1939,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 면제 후에 갱신되면 보험료는 누가 내는 거예요?",
+    "query": "면제 후 보험이 갱신되면, 갱신된 계약의 보험료는 고객님이 직접 내셔야 하나요?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "면제 후 보험이 갱신되면 갱신계약의 보험료는 고객님이 직접 납입하셔야 합니다[1][3]. 다만 갱신계약에서 장해 상태의 원인이 최초계약 보장개시일 이후 이미 보험료 납입을 면제받은 장해 원인과 같으면 보험료 납입이 면제되지 않습니다[1][2]. 이 기준은 크라운치료보장특약A10, 특정임플란트치조골이식술치료보장특약A10, 보철치료보장특약A10에도 같이 적용됩니다[2][4][5].\n확인할 것: 이번 장해 원인이 이전 면제 원인과 같은지, 그리고 해당 특약 가입 여부를 고객님께 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11275,
+     "output": 1907,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "보험금 얼마 나와요?",
+    "query": "이번 장해로 보험료 면제를 받은 뒤 보험이 갱신되면 보험금은 얼마나 나오나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "보험금 지급액은 약관에서 확인되지 않습니다. 다만 보험료 납입기간 중 장해지급률 50% 이상이면 차회 이후 보험료 납입이 면제되며, 면제 후 보험이 갱신되면 갱신계약의 보험료는 납입하셔야 합니다[1][2]. 장해 원인이 최초계약 면제 원인과 동일하면 면제되지 않습니다[1]. 확인할 것: 이번 장해의 원인이 이전 면제 원인과 같은지와 해당 특약의 가입 여부를 고객님께 확인해 주세요.",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 9714,
+     "output": 1839,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m01",
+  "turns": [
+   {
+    "q": "금융소비자 보호에 관한 법률에서 정의하는 \"전문금융소비자\"는 어떠한 능력이 있는 금융소비자를 말합니까?",
+    "query": "금융소비자 보호에 관한 법률에서 정의하는 \"전문금융소비자\"는 어떠한 능력이 있는 금융소비자를 말합니까?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 861,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 전문금융소비자로 인정되려면 소유자산규모 말고 전문성 기준도 충족해야 하나요?",
+    "query": "전문금융소비자로 인정되려면 소유자산규모 기준 외에 전문성 기준도 충족해야 하나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 964,
+     "output": 25,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "오늘 서울 날씨 어때요? 우산 챙겨야 할까요?",
+    "query": "오늘 서울 날씨 어때요? 우산 챙겨야 할까요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1055,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m02",
+  "turns": [
+   {
+    "q": "보험 가입금액을 줄이면, 줄인 부분에 대해 돌려받는 돈이 하나도 없는 경우도 있어?",
+    "query": "보험 가입금액을 줄이면, 줄인 부분에 대해 돌려받는 돈이 하나도 없는 경우도 있어?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 있을 수 있습니다. 보험가입금액을 감액할 때 회사가 지급해야 할 해약환급금이 없을 수도 있습니다[1]. 특약의 보험가입금액을 감액하는 경우에도 지급하는 해약환급금이 없을 수 있으며, 감액 이후 보험금 및 해약환급금은 최초 가입 당시 안내한 금액보다 적을 수 있습니다[2].\n확인할 것: 고객이 감액하려는 대상이 주계약인지 특약인지, 그리고 감액 시점의 해약환급금이 얼마인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11175,
+     "output": 1328,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 감액 후에 받는 보험금이랑 해약환급금은 처음 가입할 때 안내받은 금액보다 적어질 수도 있는 거죠?",
+    "query": "감액 후에 받는 보험금과 해약환급금이 처음 가입할 때 안내받은 금액보다 적어질 수 있다는 것이 맞는지 확인하고 싶습니다.",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 맞습니다. 감액 이후 보험금 및 해약환급금은 최초 가입 당시에 안내한 금액보다 적을 수 있습니다 [1]. 주계약뿐 아니라 보철치료보장특약A10 같은 특약의 보험가입금액을 감액하는 경우에도 같습니다 [5]. 확인할 것: 고객이 감액하려는 대상이 주계약인지 특약인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12013,
+     "output": 1665,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그건 보험금이 얼마나 나와요?",
+    "query": "감액 후 보험금은 최초 가입 당시 안내받은 금액보다 얼마나 적어지나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "감액 후 보험금은 최초 가입 당시 안내해 드린 금액보다 적어질 수 있습니다[1][3]. 다만 보험금이 정확히 몇 퍼센트 또는 얼마나 줄어드는지는 문서에서 확인되지 않습니다. 확인할 것: 고객이 감액하려는 대상이 주계약인지 보철치료보장특약A10 또는 크라운치료보장특약A10인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12256,
+     "output": 1589,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m03",
+  "turns": [
+   {
+    "q": "보장개시일 전에 치아관련 질병이 진단확정된 치아를 보장개시일 이후에 발치한 경우에도 특정임플란트치조골이식술치료보험금이 지급됩니까?",
+    "query": "보장개시일 전에 치아관련 질병이 진단확정된 치아를 보장개시일 이후에 발치한 경우에도 특정임플란트치조골이식술치료보험금이 지급됩니까?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "보장개시일 전에 치아관련 질병이 진단확정된 치아에 대해서는 보장개시일 이후에 발치하더라도 특정임플란트치조골이식술치료보험금을 지급하지 않습니다. 이는 해당 치아에 대해 영구치 발치를 진단확정 받았거나 발치한 경우에 해당합니다 [2]. 또한 특약보험기간 중이라도 보장개시일 전에 진단확정된 치아 관련 질병을 원인으로 한 영구치 발치는 보장되지 않습니다 [4]. 확인할 것: 해당 치아의 치아관련 질병 진단 날짜가 특정임플란트치조골이식술치료보장개시일 전인지 여부",
+    "n_sources": 5,
+    "citations": [
+     [
+      2,
+      true
+     ],
+     [
+      4,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11095,
+     "output": 1850,
+     "cache_read": 0,
+     "cache_write": 1754
+    },
+    "hit_any": true,
+    "rank5": 2,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 보장개시일 이후에 발치 진단만 받고 실제 발치는 안 한 경우에는 지급되나요?",
+    "error": "ValueError: substring not found"
+   }
+  ]
+ },
+ {
+  "id": "m04",
+  "turns": [
+   {
+    "q": "보장제한으로 지정된 특정신체부위 질병의 합병증으로 다른 부위에 질병이 생겨 지급사유가 발생하면 보험금이 지급되며, 전이도 합병증으로 인정됩니까?",
+    "query": "보장제한으로 지정된 특정신체부위 질병의 합병증으로 다른 부위에 질병이 생겨 지급사유가 발생하면 보험금이 지급되며, 전이도 합병증으로 인정됩니까?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 특정신체부위 질병의 합병증으로 다른 신체부위에 질병이 생겨 지급사유가 발생하면 보험금을 지급하거나 납입을 면제해 드립니다[1][3]. 다만 전이는 합병증으로 보지 않으므로 이 경우에는 해당되지 않습니다[1][3]. 확인할 것: 고객의 질병이 합병증인지 전이인지, 그리고 해당계약에서 정한 보험금 지급사유가 실제로 발생했는지 확인이 필요합니다.",
+    "n_sources": 8,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 14876,
+     "output": 1662,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 특정신체부위 질병이 아닌 다른 부위로 옮겨진 것, 즉 전이된 경우에도 보험금이 지급되는 건가요?",
+    "query": "특정신체부위 질병이 아닌 다른 부위로 옮겨진 경우, 즉 전이된 경우에도 보험금이 지급되나요?",
+    "status": "need_info",
+    "intent": "exclusion",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 어떤 특약(예: 암 진단 관련 특약)에 가입하셨는지 말씀해 주시겠어요?",
+    "n_sources": 8,
+    "citations": [],
+    "usage": {
+     "calls": 6,
+     "input": 21007,
+     "output": 1169,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "이 경우 보험금 얼마 나와요?",
+    "query": "특정신체부위 질병의 전이로 다른 부위에 질병이 생긴 경우에도 보험금 지급 대상이 되는지, 그 금액은 얼마인가요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "전이로 생긴 질병은 합병증으로 보지 않아 이 특약의 합병증 조항으로는 보험금을 지급받을 수 없습니다[1]. 다만 면책기간 중 전이 질병은 지급하지 않는다는 조건도 있습니다[2]. 보험금 금액은 약관에서 확인되지 않습니다. 확인할 것: 해당 계약의 주계약과 보장금액, 그리고 전이 질병이 면책기간 중에 발생했는지 여부입니다.",
+    "n_sources": 8,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 6,
+     "input": 20193,
+     "output": 1890,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m05",
+  "turns": [
+   {
+    "q": "예전에 임플란트나 브릿지를 한 자리를 수리하거나 새로 바꾸면서 잇몸뼈 이식을 받으면, 뼈이식 치료보험금이 나와?",
+    "query": "예전에 임플란트나 브릿지를 한 자리를 수리하거나 새로 바꾸면서 잇몸뼈 이식을 받으면, 뼈이식 치료보험금이 나와?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "예전에 임플란트나 브릿지를 한 부위를 수리·복구하거나 대체치료를 하면서 받은 치조골이식술은 보험금이 지급되지 않습니다. 이미 틀니, 브릿지, 임플란트 치료를 받은 부위의 수리, 복구, 대체치료는 특정임플란트치조골이식술치료보험금 지급 대상에서 제외됩니다. [1] [2] [3]",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10254,
+     "output": 1791,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그 자리에 임플란트 말고 틀니로 대체하면 뼈이식 보험금은 어떻게 돼요?",
+    "query": "이미 임플란트나 브릿지 치료를 받은 자리에 임플란트 대신 틀니로 대체하면서 받는 치조골이식술도 뼈이식 치료보험금이 지급되지 않나요?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "이미 임플란트나 브릿지 치료를 받은 자리에 틀니로 대체하면서 받는 치조골이식술도 특정임플란트치조골이식술치료보험금이 지급되지 않습니다. 이미 보철치료를 받은 부위의 대체치료는 지급 대상에서 제외됩니다 [1][3]. 보험금 지급은 영구치 발치 부위에 임플란트 치료를 받기 위한 치조골이식술에 한정됩니다 [5]. 확인할 것: 이전에 받은 치료가 임플란트, 브릿지, 틀니 중 무엇이었고 이번 시술이 임플란트 치료를 위한 것인지 여부를 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12231,
+     "output": 2076,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "",
+    "query": "",
+    "status": "need_info",
+    "intent": "exclusion",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 고객님이 문의하신 치아치료 관련 내용(예: 크라운, 충전, 발치, 스케일링 등 어떤 치료에 대한 보장인지)을 알려주실 수 있을까요?",
+    "n_sources": 5,
+    "citations": [],
+    "usage": {
+     "calls": 5,
+     "input": 12367,
+     "output": 386,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m06",
+  "turns": [
+   {
+    "q": "보철치료보장특약에서 같은 치아 질병 때문에 치아 하나에 보철치료를 두 번 받으면 두 번 다 보험금이 나와?",
+    "query": "보철치료보장특약에서 같은 치아 질병 때문에 치아 하나에 보철치료를 두 번 받으면 두 번 다 보험금이 나와?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "아니요, 같은 치아관련 질병 또는 재해를 원인으로 한 개의 치아에 두 번 이상 보철치료를 받은 경우 최초 보철치료 1회에 한해서만 치료보험금이 지급됩니다. [1][2]",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10857,
+     "output": 1406,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 2,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 두 번째 보철치료는 보험금이 아예 안 나오는 거예요?",
+    "query": "보철치료보장특약에서 같은 치아 질병으로 한 치아에 두 번째로 받은 보철치료도 보험금이 전혀 지급되지 않는 것인가요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "두 번째 보철치료는 보험금이 나오지 않는 것이 아니라, 같은 치아관련 질병 또는 재해를 원인으로 한 개의 치아에 대해 최초 보철치료 1회에 한하여 치료보험금이 지급됩니다[1][2]. 두 번째 이후 치료에 대한 지급 여부는 약관에서 확인되지 않습니다. 확인할 것: 두 번째 보철치료가 최초 치료와 같은 치아관련 질병 또는 재해 때문인지, 그리고 최초 보철치료 시기와 치료 내용을 알려 주실 수 있는지 여쭤봐 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12071,
+     "output": 1696,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "보험금 얼마 나와요?",
+    "query": "보험금 얼마 나와요?",
+    "status": "need_info",
+    "intent": "payment_condition",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 어떤 치료(발치, 신경치료, 크라운, 충전, 스케일링 등)에 대한 보험금을 알고 싶으신가요?",
+    "n_sources": 5,
+    "citations": [],
+    "usage": {
+     "calls": 4,
+     "input": 8566,
+     "output": 338,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m07",
+  "turns": [
+   {
+    "q": "응급의료기관으로 지정 안 된 병원(종합병원은 아니야)이 응급의료시설을 차려 운영하려고 해. 어떻게 해야 해?",
+    "query": "응급의료기관으로 지정 안 된 병원(종합병원은 아니야)이 응급의료시설을 차려 운영하려고 해. 어떻게 해야 해?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 864,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 신고는 어느 기관에 해야 해요?",
+    "query": "응급의료기관으로 지정되지 않은 병원이 응급의료시설을 운영하려면 어느 기관에 신고해야 하나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 942,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "이번 주 주말 날씨 어떤가요?",
+    "query": "이번 주 주말 날씨 어떤가요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1022,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m08",
+  "turns": [
+   {
+    "q": "특정 질병은 보장에서 빼는 조건으로 가입했는데, 계약이 해지된 적 없이 청약하고 5년 넘게 그 병으로 추가 진단이나 치료가 없었어. 이제는 보장돼?",
+    "query": "특정 질병은 보장에서 빼는 조건으로 가입했는데, 계약이 해지된 적 없이 청약하고 5년 넘게 그 병으로 추가 진단이나 치료가 없었어. 이제는 보장돼?",
+    "status": "partial",
+    "intent": "exclusion",
+    "score": 1,
+    "abstained": false,
+    "answer": "5년이 지나면 보장이 자동으로 된다고는 약관에서 확인되지 않습니다. 특정질병 면책기간은 1개월부터 5년 또는 주계약의 보험기간으로 정해지며, 면책기간이 끝나거나 청약일부터 5년(갱신형은 최초계약 청약일 이후 5년)이 지나면 회사가 계약자에게 종료 사실을 안내합니다. [4][5] 특정질병의 보장 여부와 적용 시점은 문서에서 확인되지 않습니다. 확인할 것: 해당 특정질병의 면책기간이 언제 끝나는지와 이 계약이 갱신형인지, 청약일이 언제인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11655,
+     "output": 2091,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 5년 중간에 보험료 연체로 계약이 해지됐던 적이 있으면 어떻게 돼요?",
+    "query": "특정질병 조건으로 가입한 계약이 5년 안에 보험료 연체로 해지됐다가 다시 살아난 경우, 5년 기산점과 보장 적용이 어떻게 되는지요?",
+    "status": "partial",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "계약이 보험료 연체로 해지된 적이 있으면 5년 경과 요건은 해지되지 않은 기간을 기준으로 보고, 해지 후 부활하면 부활을 청약한 날이 청약일이 됩니다. 5년 기간 중 해지가 발생하지 않아야 보장이 제외되는 질병의 추가 진단이나 치료가 없었다는 조건이 적용되며, 부활(효력회복)을 청약한 날을 청약일로 하여 5년을 다시 셉니다 [2][3][1]. 해지 후 5년 경과 판정의 세부 적용은 문서에서 확인되지 않습니다.\n확인할 것: 해지된 날짜와 부활(효력회복) 승낙일 또는 부활 청약일, 그리고 부활 이후 해당 특정질병의 추가 진단이나 치료 여부를 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      2,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12059,
+     "output": 2075,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 2,
+    "cited_hit": true
+   },
+   {
+    "q": "그 치료 보장 얼마나 나와요?",
+    "query": "특정질병(해당 특정 질병)으로 추가 치료를 받았을 때 그 치료에 대한 보장 금액은 얼마나 나오나요?",
+    "status": "need_info",
+    "intent": "payment_condition",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 추가 치료를 받으신 특정 질병이 정확히 어떤 질병인지, 그리고 받으신 치료가 충전치료, 발치, 임플란트 관련 치료 중 무엇인지 알려주실 수 있나요?",
+    "n_sources": 8,
+    "citations": [],
+    "usage": {
+     "calls": 5,
+     "input": 16052,
+     "output": 1191,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m09",
+  "turns": [
+   {
+    "q": "특정임플란트치조골이식술치료보장특약에 들었는데, 삐뚤어진 치열을 교정하려고 영구치를 뽑았어. 이것도 약관에서 말하는 영구치 발치로 인정돼?",
+    "query": "특정임플란트치조골이식술치료보장특약에 들었는데, 삐뚤어진 치열을 교정하려고 영구치를 뽑았어. 이것도 약관에서 말하는 영구치 발치로 인정돼?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "아니요, 약관상 영구치 발치로 인정되지 않습니다. 부정치열을 교정하기 위해 영구치를 발치하는 경우는 영구치 발치의 정의에서 제외됩니다. [1]",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 9682,
+     "output": 1362,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 치열교정 목적으로 뽑은 거면 보험금 지급 대상에서 빠지는 거예요?",
+    "query": "치열교정 목적으로 영구치를 발치한 경우, 특정임플란트치조골이식술치료보장특약에서 보험금 지급 대상에서 제외되는 것인가요?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 치열교정 목적으로 영구치를 발치한 경우에는 보험금 지급 대상에서 제외됩니다. 약관상 부정치열을 교정하기 위해 영구치를 발치하는 경우는 영구치 발치의 정의에서 빠지며[1], 치아 교정을 목적으로 한 치료도 보험금을 지급하지 않습니다[2]. 확인할 것: 고객께서 이번 발치를 실제로 치열교정 목적으로 하셨는지, 치아관련 질병이나 재해가 원인이었는지 여부를 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10377,
+     "output": 1614,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "이 치아보험 말고 다른 회사 치아보험 중에 보장 더 좋은 상품 추천해 주실 수 있어요?",
+    "query": "다른 회사 치아보험 중에서 이 특약보다 치열교정 목적 발치까지 보장 범위가 넓은 상품이 있는지 알려주실 수 있어요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1275,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m10",
+  "turns": [
+   {
+    "q": "첫 보험료를 자동이체로 내겠다고 신청했어. 보험사는 언제 첫 보험료를 받은 것으로 쳐?",
+    "query": "첫 보험료를 자동이체로 내겠다고 신청했어. 보험사는 언제 첫 보험료를 받은 것으로 쳐?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "자동이체로 내시는 경우 자동이체 신청에 필요한 정보를 제공한 때를 제1회 보험료를 받은 때로 봅니다. [2] 다만 계약자의 책임 있는 사유로 자동이체가 불가능하면 보험료가 납입되지 않은 것으로 봅니다. [2]\n확인할 것: 고객이 자동이체 신청에 필요한 정보를 실제로 제공한 날짜와, 출금이 정상적으로 가능했는지 여부",
+    "n_sources": 3,
+    "citations": [
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8099,
+     "output": 1085,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 자동이체 신청 후에 계좌에 잔액이 부족해서 이체가 안 되면 어떻게 돼요?",
+    "error": "ValueError: substring not found"
+   }
+  ]
+ },
+ {
+  "id": "m11",
+  "turns": [
+   {
+    "q": "보험에서 말하는 '실종선고'는 어떤 결정을 뜻하는 말이야?",
+    "query": "보험에서 말하는 '실종선고'는 어떤 결정을 뜻하는 말이야?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 838,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 실종선고가 나오면 신분이나 재산 관계는 어떻게 돼요?",
+    "query": "실종선고가 나오면 신분이나 재산 관계는 어떻게 되나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 930,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "",
+    "query": "실종선고가 나오면 신분이나 재산 관계는 어떻게 되나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 991,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m12",
+  "turns": [
+   {
+    "q": "특정임플란트치조골이식술치료보장특약에 안내된 민법상 상속 순위에서, 방계혈족은 몇 촌 이내까지 상속인이 됩니까?",
+    "query": "특정임플란트치조골이식술치료보장특약에 안내된 민법상 상속 순위에서, 방계혈족은 몇 촌 이내까지 상속인이 됩니까?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 868,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 4촌 이내 방계혈족보다 형제자매가 먼저 상속인이 되나요?",
+    "query": "특정임플란트치조골이식술치료보장특약에 안내된 민법상 상속 순위에서, 4촌 이내 방계혈족보다 형제자매가 먼저 상속인이 되나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 963,
+     "output": 25,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "이 치료는 보장이 되나요?",
+    "query": "특정임플란트치조골이식술치료보장특약에서 치조골이식술 치료도 보장 대상에 해당하나요?",
+    "status": "need_info",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "특정임플란트치조골이식술치료보장특약에서는 치아관련 질병 또는 재해를 직접적인 원인으로 영구치를 발치받고, 그 부위에 임플란트를 하려고 골이식술(BBG), 골유도재생술(GBR), 상악동거상술(SL) 등 치조골이식을 한 경우에 보장됩니다[2]. 특정임플란트치조골이식술치료보장개시일 전에 진단확정된 치아관련 질병을 원인으로 특약보험기간 중 발치한 경우나 미용·교정 목적의 치료 등은 보험금을 지급하지 않습니다[1][3]. 확인할 것: 발치 원인이 치아관련 질병 또는 재해인지, 그리고 발치 시점이 보장개시일 이후인지 고객께 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      2,
+      true
+     ],
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 9533,
+     "output": 1816,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m13",
+  "turns": [
+   {
+    "q": "치과 보험에서 말하는 '브릿지'는 빠진 이를 어떤 식으로 해 넣는 보철물이야?",
+    "query": "치과 보험에서 말하는 '브릿지'는 빠진 이를 어떤 식으로 해 넣는 보철물이야?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "브릿지는 빠진 치아 양옆의 영구치를 지대치로 삼아 가공한 치아를 연결해 다리처럼 이어 붙이는 방식의 보철물이며, 구강 내에 영구접착되는 인공 보철물입니다. 치아 사이를 다리처럼 연결해 제작한다는 점이 특징입니다 [1][2].",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 7826,
+     "output": 1316,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그 브릿지를 만들 때 양옆 치아는 어떻게 쓰여요?",
+    "query": "브릿지를 만들 때 빠진 치아 양옆에 있는 영구치는 어떻게 쓰이나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "브릿지를 만들 때 빠진 치아 양옆의 영구치는 지대치로 쓰이며, 가공치를 이 지대치와 연결해 구강 내에 영구접착하는 인공 보철물로 제작합니다 [3].",
+    "n_sources": 5,
+    "citations": [
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11477,
+     "output": 802,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 3,
+    "cited_hit": true
+   },
+   {
+    "q": "",
+    "query": "브릿지 보철물을 만들 때 빠진 치아 양옆에 있는 영구치는 어떻게 사용되나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "빠진 치아 양옆의 영구치는 브릿지의 지대치로 쓰입니다. 결손 부위에 인접한 영구치를 지대치로 하고, 가공치를 이 지대치와 연결해 구강 안에 영구접착하는 인공 보철물입니다 [1][3]. 이 정의는 보철치료보장특약A10과 특정임플란트치조골이식술치료보장특약A10에 같은 내용으로 나와 있습니다 [2].",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8635,
+     "output": 1466,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m14",
+  "turns": [
+   {
+    "q": "치아보험 특약 설명에 나오는 '주계약'은 어떤 계약을 말하는 거야?",
+    "query": "치아보험 특약 설명에 나오는 '주계약'은 어떤 계약을 말하는 거야?",
+    "status": "partial",
+    "intent": "procedure",
+    "score": 1,
+    "abstained": false,
+    "answer": "문서에서 주계약의 명시적 정의는 확인되지 않습니다. 다만 특약은 주계약을 체결할 때 주계약에 부가하여 이루어지고, 주계약이 해지되면 특약도 효력이 없어진다고 되어 있어 주계약은 특약이 붙는 기본 보험계약으로 이해할 수 있습니다[4]. 크라운치료보장특약A10도 주계약에 부가되는 특약으로 규정되어 있습니다[6]. 확인할 것: 고객이 가입한 기본 상품명과 부가된 특약 목록.",
+    "n_sources": 6,
+    "citations": [
+     [
+      4,
+      true
+     ],
+     [
+      6,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 6,
+     "input": 14171,
+     "output": 1745,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 이 특약이 주계약에 부가된다는 건 보험료나 보장 기간도 주계약을 따라가는 거예요?",
+    "error": "ValueError: substring not found"
+   }
+  ]
+ },
+ {
+  "id": "m15",
+  "turns": [
+   {
+    "q": "보험사가 법을 어기고 계약을 맺어서 해지를 요구했어. 보험사는 요구를 받고 며칠 안에 받아들일지 알려 줘야 해?",
+    "query": "보험사가 법을 어기고 계약을 맺어서 해지를 요구했어. 보험사는 요구를 받고 며칠 안에 받아들일지 알려 줘야 해?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 868,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 거절하면 이유도 같이 알려줘야 하나요?",
+    "query": "보험사가 해지 요구를 거절할 때 그 이유도 함께 알려 줘야 하나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 951,
+     "output": 25,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "오늘 서울 날씨 어때요?",
+    "query": "오늘 서울 날씨 어때요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1028,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m16",
+  "turns": [
+   {
+    "q": "특정임플란트치조골이식술치료보장특약 약관에 실린 민법 내용상, 평소처럼 지내다 사라진 사람은 몇 년 동안 생사를 알 수 없으면 실종선고를 하게 돼?",
+    "query": "특정임플란트치조골이식술치료보장특약 약관에 실린 민법 내용상, 평소처럼 지내다 사라진 사람은 몇 년 동안 생사를 알 수 없으면 실종선고를 하게 돼?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 887,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 실종선고는 누가 청구할 수 있어요?",
+    "query": "특정임플란트치조골이식술치료보장특약 약관에 실린 민법 내용에서, 실종선고는 누가 청구할 수 있나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 967,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 치료비는 얼마까지 보장돼요?",
+    "query": "특정임플란트치조골이식술치료보장특약에서 치료비는 얼마까지 보장되나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "특정임플란트치조골이식술치료보장특약은 치료비 금액이 아니라 연간 보장 한도(발치한 영구치 개수 기준)로 보험금을 지급합니다[2]. 최초계약일부터 2년 미만에는 연간 3개까지 보장하며, 2년 이후와 갱신계약은 무제한입니다[2]. 다만 2년 미만에 지급사유가 발생하면 해당 보험금의 50%를 지급하고, 재해를 직접적인 원인으로 한 경우나 갱신계약은 삭감 없이 지급합니다[3]. 치료비 1회당 또는 보험금 지급액의 구체적인 금액 기준은 문서에서 확인되지 않습니다.\n확인할 것: 고객의 최초계약일부터 경과 기간(2년 미만 여부)과 갱신계약 여부, 그리고 재해로 인한 치료인지 여부",
+    "n_sources": 5,
+    "citations": [
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11519,
+     "output": 1866,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m17",
+  "turns": [
+   {
+    "q": "다리의 관절 하나에 '심한 장해를 남긴 때'로 인정되려면 스트레스 엑스선 검사상 동요관절이 몇 mm 이상이어야 합니까?",
+    "query": "다리의 관절 하나에 '심한 장해를 남긴 때'로 인정되려면 스트레스 엑스선 검사상 동요관절이 몇 mm 이상이어야 합니까?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "스트레스 엑스선 검사상 15mm 이상의 동요관절이 있으면 관절 하나의 기능에 심한 장해를 남긴 것으로 봅니다 [3]. 동요 장해는 정상측과 환측을 비교해 증가된 수치로 평가합니다 [2].",
+    "n_sources": 3,
+    "citations": [
+     [
+      3,
+      true
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 7889,
+     "output": 1213,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 인공관절을 삽입한 경우도 장해로 인정되나요?",
+    "query": "다리 관절에 인공관절을 삽입한 경우에도 '심한 장해를 남긴 때'로 인정되나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 다리 관절에 인공관절이나 인공골두를 삽입한 경우는 관절 하나의 기능에 심한 장해를 남긴 때로 봅니다 [1]. 이 기준은 다리의 3대 관절 중 관절 하나에 적용되며, 심한 장해에 해당하면 해당 특약의 지급 비율이 적용됩니다 [5].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11292,
+     "output": 1501,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "",
+    "query": "",
+    "status": "need_info",
+    "intent": "coverage",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 어떤 보장 내용이나 특약에 대해 확인하고 싶으신가요?",
+    "n_sources": 8,
+    "citations": [],
+    "usage": {
+     "calls": 5,
+     "input": 14965,
+     "output": 1019,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m18",
+  "turns": [
+   {
+    "q": "치열 교정을 하느라 영구치를 뽑았어. 보철치료보장특약에서 보철치료 대상인 '영구치발치'로 인정돼?",
+    "query": "치열 교정을 하느라 영구치를 뽑았어. 보철치료보장특약에서 보철치료 대상인 '영구치발치'로 인정돼?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "보철치료보장특약A10에서는 치열교정을 위해 영구치를 발치한 경우 보철치료의 대상이 되는 '영구치발치'로 인정되지 않습니다. 부정치열을 교정하기 위해 치아를 발치한 경우는 정의에서 제외되어 있습니다.[1] 확인할 것: 발치가 부정치열 교정을 위한 것인지, 치아관련 질병이나 재해가 원인이었는지 여부를 고객께 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10533,
+     "output": 1374,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 의치보철준비 목적으로 뽑은 경우는 어떻게 되나요?",
+    "query": "의치보철 준비를 위해 영구치를 발치한 경우도 보철치료보장특약A10에서 '영구치발치'로 인정되나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "보철치료보장특약A10에서는 의치보철준비를 목적으로 영구치를 발치한 경우 '영구치발치'로 인정되지 않습니다. 치아관련 질병이나 재해가 직접적인 원인이 아닌 치아치료 준비로 발치한 경우가 제외 대상입니다 [1][4]. 확인할 것: 발치가 치아관련 질병이나 재해가 직접적인 원인이었는지, 아니면 의치보철 준비를 위한 것이었는지 고객께 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      4,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 9701,
+     "output": 1517,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 이건 보장되는 거예요?",
+    "query": "그럼 이건 보장되는 거예요?",
+    "status": "need_info",
+    "intent": "coverage",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 고객님께서 받으신 치료가 어떤 종류인지 알려주실 수 있을까요?",
+    "n_sources": 5,
+    "citations": [],
+    "usage": {
+     "calls": 4,
+     "input": 8761,
+     "output": 924,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m19",
+  "turns": [
+   {
+    "q": "치료 종결 후 한시적으로 나타나는 장해는 그 기간이 5년 이상일 때 장해지급률을 어떻게 적용합니까?",
+    "query": "치료 종결 후 한시적으로 나타나는 장해는 그 기간이 5년 이상일 때 장해지급률을 어떻게 적용합니까?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "치료 종결 후 한시적으로 나타나는 장해의 기간이 5년 이상이면, 해당 장해지급률의 20%를 한시장해의 장해지급률로 정합니다. 이 내용은 주계약과 보철치료보장특약A10에 동일하게 적용됩니다. [1][2][3]",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 7653,
+     "output": 1395,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그 기간이 5년보다 짧으면 장해지급률은 그대로 적용되나요?",
+    "query": "치료 종결 후 한시적으로 나타나는 장해의 기간이 5년보다 짧으면, 장해지급률의 20%를 적용하지 않고 해당 장해지급률을 그대로 적용하나요?",
+    "status": "out_of_scope",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": true,
+    "answer": "약관에서 찾을 수 없습니다.",
+    "n_sources": 3,
+    "citations": [],
+    "usage": {
+     "calls": 5,
+     "input": 6988,
+     "output": 977,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": false
+   },
+   {
+    "q": "이 특약 말고 다른 회사 치아보험이랑 비교해 주실 수 있어요?",
+    "query": "다른 회사 치아보험과 보철치료보장특약A10을 비교해 주실 수 있나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1068,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m20",
+  "turns": [
+   {
+    "q": "장기요양에서 시설에 들어가 받는 서비스(시설급여)를 제공할 수 있는 곳은 어떤 기관들이야?",
+    "query": "장기요양에서 시설에 들어가 받는 서비스(시설급여)를 제공할 수 있는 곳은 어떤 기관들이야?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 855,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 노인요양공동생활가정도 장기요양기관으로 지정받아야 시설급여를 줄 수 있는 거예요?",
+    "query": "노인요양공동생활가정도 장기요양기관으로 지정받아야 시설급여를 제공할 수 있는 건가요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 961,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "보험금 얼마 나와요?",
+    "query": "치아보험 약관에서 보험금은 얼마나 지급되나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1035,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m21",
+  "turns": [
+   {
+    "q": "특정신체부위·질병보장제한부 인수특약 가입 후 한국표준질병·사인분류가 제9차 이후로 개정되었다면, 진단받은 질병이 특정질병인지는 어느 시점의 분류로 판단합니까?",
+    "query": "특정신체부위·질병보장제한부 인수특약 가입 후 한국표준질병·사인분류가 제9차 이후로 개정되었다면, 진단받은 질병이 특정질병인지는 어느 시점의 분류로 판단합니까?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "특정질병 해당 여부는 피보험자가 진단확정을 받은 시점에 시행되고 있는 한국표준질병·사인분류에 따라 판단합니다. [1] 가입 시점의 분류가 아니라 진단확정 시점의 분류를 기준으로 합니다. [1]\n확인할 것: 고객님이 진단확정을 받은 날짜가 언제인지 확인해 주시기 바랍니다.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11015,
+     "output": 1201,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 진단확정 시점에 시행 중인 분류가 기준이라면, 진단 후에 분류가 바뀌어도 판단은 그대로 유지되나요?",
+    "query": "진단확정 시점에 시행 중인 분류가 기준이라면, 진단 후에 분류가 개정되더라도 이미 정해진 특정질병 해당 여부 판단은 그대로 유지되는지 여부",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 진단 후에 분류가 개정되더라도 진단 당시 기준으로 이미 정해진 판단은 다시 바뀌지 않습니다. 이후 한국표준질병·사인분류 개정으로 분류코드가 달라져도 약관에서 보장하는 분류코드 해당 여부를 다시 판단하지 않습니다. [3] 이 내용은 주계약 제2조의2 ②항에 따른 것입니다.",
+    "n_sources": 5,
+    "citations": [
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11030,
+     "output": 1051,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 2,
+    "cited_hit": false
+   },
+   {
+    "q": "",
+    "query": "",
+    "status": "out_of_scope",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": true,
+    "answer": "약관에서 찾을 수 없습니다.",
+    "n_sources": 5,
+    "citations": [],
+    "usage": {
+     "calls": 5,
+     "input": 12236,
+     "output": 747,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m22",
+  "turns": [
+   {
+    "q": "약관에 참고로 옮겨 적은 법령 내용이 실제 법령과 다르면, 어느 쪽이 우선이야?",
+    "query": "약관에 참고로 옮겨 적은 법령 내용이 실제 법령과 다르면, 어느 쪽이 우선이야?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 851,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 법령이 개정되면 약관 내용은 어떻게 적용돼요?",
+    "query": "법령이 개정되면 치아보험 약관에 옮겨 적은 법령 내용은 어떻게 적용되나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 939,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 보험금은 얼마나 받을 수 있어요?",
+    "query": "치아보험 약관에 따라 법령이 개정되면 약관 내용은 어떻게 적용되나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "문서에서 보험금 금액은 확인되지 않습니다. 다만 약관에서 치아관련 질병은 제9차 개정 한국표준질병·사인분류 중 치아우식(K02), 치수 및 근단주위조직의 질환(K04), 치은염 및 치주질환(K05)으로 분류된다고 정해져 있습니다 [1]. 보장 여부는 질병의 진단 및 재해 발생 당시 시행되고 있는 한국표준질병·사인분류를 기준으로 판단합니다 [2]. 확인할 것: 고객이 보험금을 청구하려는 질병의 진단 시점과 가입하신 특약 및 보장 내용을 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10987,
+     "output": 1739,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m23",
+  "turns": [
+   {
+    "q": "표준하체인수특약에서 지난 기간과 상관없이 똑같은 비율로 보험금을 깎는 방식이면, 그 지급 비율은 최소 몇 퍼센트야?",
+    "query": "표준하체인수특약에서 지난 기간과 상관없이 똑같은 비율로 보험금을 깎는 방식이면, 그 지급 비율은 최소 몇 퍼센트야?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "표준하체인수특약의 평준식 보험금감액법은 경과기간과 상관없이 전 삭감기간 동안 같은 지급비율을 적용하며, 그 비율은 50% 이상입니다[1]. 구체적인 비율은 회사가 정하며 50% 이상의 범위 안에서 결정됩니다[2].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10372,
+     "output": 1007,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 회사가 정하는 지급비율은 어떤 기준으로 정해지는 거예요?",
+    "query": "표준하체인수특약의 평준식 보험금감액법에서 회사가 정하는 지급비율은 어떤 기준으로 정해지나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "표준하체인수특약의 평준식 지급비율은 50% 이상의 범위 안에서 회사가 정하며, 경과기간과 상관없이 전 삭감기간에 같은 비율이 적용됩니다[1]. 다만 회사가 어떤 기준으로 그 비율을 정하는지는 문서에서 확인되지 않습니다.",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8097,
+     "output": 1437,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "다른 보험사 치아보험이랑 비교하면 어디가 더 좋아요?",
+    "query": "표준하체인수특약의 평준식 보험금감액법을 적용하는 다른 보험사 치아보험과 비교하면 지급비율이 어느 쪽이 더 유리한가요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1190,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m24",
+  "turns": [
+   {
+    "q": "척추 기형장해에서 한 운동단위 내 여러 척추체에 압박골절이 생기면 압박률을 합산합니까, 또 두 개 이상의 운동단위에 장해가 생기면 지급률은 어떻게 적용합니까?",
+    "query": "척추 기형장해에서 한 운동단위 내 여러 척추체에 압박골절이 생기면 압박률을 합산합니까, 또 두 개 이상의 운동단위에 장해가 생기면 지급률은 어떻게 적용합니까?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "척추(등뼈)의 기형장해는 경추부, 흉추부, 요추부를 각각 하나의 운동단위로 보며, 한 운동단위 안에서 여러 척추체에 압박골절이 생기면 각 척추체의 압박률을 합산합니다[1][6]. 두 개 이상의 운동단위에서 장해가 생기면 그중 가장 높은 지급률을 적용합니다[1][6].",
+    "n_sources": 8,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      6,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 16461,
+     "output": 1864,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 운동단위가 서로 다른 경우엔 지급률을 합산하는 건가요?",
+    "error": "ValueError: substring not found"
+   }
+  ]
+ },
+ {
+  "id": "m25",
+  "turns": [
+   {
+    "q": "엄지손가락이 잘 안 굽혀질 때, 굽혔다 펴는 범위가 정상의 얼마 이하면 뚜렷한 장해로 봐?",
+    "query": "엄지손가락이 잘 안 굽혀질 때, 굽혔다 펴는 범위가 정상의 얼마 이하면 뚜렷한 장해로 봐?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "엄지손가락의 경우 중수지관절 또는 지관절의 굴신(굽히고 펴기)운동영역이 정상 운동영역의 1/2 이하이면 뚜렷한 장해로 봅니다. [1]",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11114,
+     "output": 1011,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 엄지 말고 둘째 손가락 이하는 기준이 어떻게 돼요?",
+    "query": "엄지손가락이 아닌 둘째 손가락부터 넷째 손가락까지는 굽혔다 펴는 운동 범위가 정상의 얼마 이하일 때 뚜렷한 장해로 보나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "엄지가 아닌 둘째부터 넷째 손가락은 제1, 제2지관절의 굴신운동영역을 합산한 것이 정상 운동영역의 1/2 이하이거나, 중수지관절의 굴신운동영역이 정상 운동영역의 1/2 이하이면 뚜렷한 장해로 봅니다. [1][3]",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8668,
+     "output": 1484,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "",
+    "query": "엄지가 아닌 둘째부터 넷째 손가락의 굴신운동 장해 판정 기준은 어떻게 되나요?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "엄지가 아닌 둘째부터 넷째 손가락은 제1, 제2지관절의 굴신운동영역을 합산한 것이 정상 운동영역의 1/2 이하이거나, 중수지관절의 굴신운동영역이 정상 운동영역의 1/2 이하인 경우 뚜렷한 장해로 봅니다.[1]",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12056,
+     "output": 1555,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m26",
+  "turns": [
+   {
+    "q": "피보험자가 골이식술·골유도재생술 등을 받았으나 이식재료를 이용한 치조골 이식이 동반되지 않았다면 특정임플란트치조골이식술치료로 인정됩니까?",
+    "query": "피보험자가 골이식술·골유도재생술 등을 받았으나 이식재료를 이용한 치조골 이식이 동반되지 않았다면 특정임플란트치조골이식술치료로 인정됩니까?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "이식재료를 이용한 치조골 이식이 동반되지 않은 경우에는 골이식술, 골유도재생술 등을 받았더라도 특정임플란트치조골이식술치료로 인정되지 않습니다 [1]. 특정임플란트치조골이식술치료는 치조골 이식재료를 이용한 이식 시술이 포함되어야 합니다 [1].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      false
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 10398,
+     "output": 1242,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 4,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 이식재료를 쓴 치조골 이식이 동반됐다면 보장 대상에 해당되나요?",
+    "query": "피보험자가 골이식술·골유도재생술 등을 받으면서 이식재료를 이용한 치조골 이식이 함께 이루어졌다면 특정임플란트치조골이식술치료로 보장 대상에 해당되나요?",
+    "status": "answered",
+    "intent": "coverage",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 이식재료(자가골, 동종골, 이종골, 합성골 등)를 이용한 치조골 이식이 함께 이루어졌다면 골이식술, 치조골이식이 동반된 골유도재생술, 치조골이식이 동반된 상악동거상술로서 특정임플란트치조골이식술치료에 해당하여 보장 대상이 됩니다 [1][3]. 다만 치아관련 질병 또는 재해를 직접적인 원인으로 영구치를 발치한 경우여야 하며 [2], 특약보험기간 중 발치이고 특정임플란트치조골이식술치료보장개시일 전에 진단확정된 치아관련 질병이 원인이 아니어야 합니다 [4]. 확인할 것: 발치 원인이 치아관련 질병 또는 재해인지, 발치가 특약보험기간 중 이루어졌는지, 보장개시일 전 진단확정된 질병이 원인이 아닌지.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11038,
+     "output": 2080,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 3,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 보험금 얼마 나와요?",
+    "query": "이식재료를 이용한 치조골 이식이 동반된 특정임플란트치조골이식술치료를 받았을 때 보험금은 얼마나 지급되나요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "특정임플란트치조골이식술치료보험금은 특약보험가입금액의 1%가 기본 지급금액입니다[7]. 다만 최초계약일부터 2년 미만에 치아관련 질병을 직접적인 원인으로 지급사유가 발생한 경우에는 해당 보험금의 50%만 지급됩니다[8]. 최초계약 2년 미만에는 연간 발치 영구치 3개 한도가 적용되며, 갱신계약이거나 재해가 원인이면 삭감 없이 지급됩니다[8]. 연간 한도 적용 조건과 지급 비율의 세부 산정은 문서에서 확인되지 않습니다. 확인할 것: 최초계약일로부터 2년 미만인지, 발치 원인이 치아관련 질병인지 재해인지, 갱신계약인지 여부.",
+    "n_sources": 8,
+    "citations": [
+     [
+      7,
+      true
+     ],
+     [
+      8,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 6,
+     "input": 19781,
+     "output": 2073,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m27",
+  "turns": [
+   {
+    "q": "크라운치료보장특약에서 특약보험기간 중에 발생하지 않은 재해와 관련하여서도 해당 보험금이 지급됩니까?",
+    "query": "크라운치료보장특약에서 특약보험기간 중에 발생하지 않은 재해와 관련하여서도 해당 보험금이 지급됩니까?",
+    "status": "answered",
+    "intent": "exclusion",
+    "score": 2,
+    "abstained": false,
+    "answer": "아니요, 지급되지 않습니다. 이 특약에서 재해는 특약보험기간 중 발생한 재해에 한하며, 특약보험기간 중 발생한 재해가 아닌 경우에는 그 재해와 관련한 보험금을 지급하지 않습니다[1]. 같은 재해와 관련한 보험료 납입 면제도 적용되지 않습니다[4].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      4,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11382,
+     "output": 1638,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 특약보험기간이 끝난 뒤에 생긴 재해로 치료받은 경우 보험료 납입은 면제되나요?",
+    "error": "ValueError: substring not found"
+   }
+  ]
+ },
+ {
+  "id": "m28",
+  "turns": [
+   {
+    "q": "보험계약을 장애인전용보험으로 전환하는 특약에 가입하려는 계약자는 누구의 장애인증명서를 회사에 제출해야 합니까?",
+    "query": "보험계약을 장애인전용보험으로 전환하는 특약에 가입하려는 계약자는 누구의 장애인증명서를 회사에 제출해야 합니까?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "이 특약에 가입하려는 계약자는 전환대상계약의 모든 피보험자 또는 모든 보험수익자의 장애인증명서를 회사에 제출해야 합니다. [1] 다만 국가유공자 상이자 증명 또는 장애인등록증을 받은 사람은 해당 증명서 사본 등 장애사실을 증명하는 서류로 대체할 수 있습니다. [1]\n확인할 것: 전환대상계약의 피보험자와 보험수익자가 모두 장애인인지, 상이자 증명이나 장애인등록증을 보유하고 있는지 여부",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11193,
+     "output": 1360,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 장애인증명서 원본 말고 사본으로도 제출이 되나요?",
+    "query": "장애인증명서 원본 대신 사본으로도 제출할 수 있나요?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 장애인증명서는 원본 또는 사본으로 제출하실 수 있습니다. [2] 다만 국가유공자 상이자 증명 또는 장애인등록증을 받은 분은 해당 증명서·장애인등록증의 사본이나 그 밖의 장애사실을 증명하는 서류로 대체하실 수 있습니다. [1]\n확인할 것: 전환대상계약의 피보험자와 보험수익자 전원의 장애인증명서 사본을 준비할 수 있는지, 상이자 증명이나 장애인등록증을 보유하고 있는지 여부",
+    "n_sources": 3,
+    "citations": [
+     [
+      2,
+      true
+     ],
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8697,
+     "output": 1203,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 2,
+    "cited_hit": true
+   },
+   {
+    "q": "보험금 얼마나 나와요?",
+    "query": "장애인전용보험으로 전환하는 특약에서 보험금은 얼마나 받을 수 있나요?",
+    "status": "need_info",
+    "intent": "payment_condition",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 고객님이 가입하신 보험의 보장 내용 중 어떤 상해나 질병에 대한 보험금을 알고 싶으신가요?",
+    "n_sources": 3,
+    "citations": [],
+    "usage": {
+     "calls": 4,
+     "input": 6820,
+     "output": 893,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m29",
+  "turns": [
+   {
+    "q": "청력장해 판정을 위해 순음청력검사를 여러 번 했는데 측정치 결과값이 15dB 차이 났다면 어떻게 평가합니까?",
+    "query": "청력장해 판정을 위해 순음청력검사를 여러 번 했는데 측정치 결과값이 15dB 차이 났다면 어떻게 평가합니까?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "측정치 결과값 차이가 15dB이면 ±10dB 이상에 해당하므로, 청성뇌간반응검사(ABR)를 통해 객관적인 장해 상태를 재평가해야 합니다. 청력장해는 순음청력검사를 3회 이상 실시한 후 적용합니다. [1][2][3]",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8127,
+     "output": 1240,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 청성뇌간반응검사는 몇 회 이상 실시해야 하나요?",
+    "query": "청력장해 판정 시 순음청력검사에서 15dB 차이가 나 청성뇌간반응검사(ABR)를 실시해야 한다면, 청성뇌간반응검사는 몇 회 이상 실시해야 하나요?",
+    "status": "partial",
+    "intent": "procedure",
+    "score": 1,
+    "abstained": false,
+    "answer": "청성뇌간반응검사(ABR)는 순음청력검사 측정치 결과값 차이가 ±10dB 이상인 경우에 객관적인 장해 상태를 재평가하기 위해 실시합니다[1]. 다만 ABR을 몇 회 이상 실시해야 하는지는 문서에서 확인되지 않습니다. 청력장해는 순음청력검사를 3회 이상 실시한 후 적용합니다[1].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11945,
+     "output": 1454,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "오늘 서울 날씨는 어떤가요?",
+    "query": "[바꾼 질문]",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1193,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m30",
+  "turns": [
+   {
+    "q": "분쟁조정신청으로 보험금 지급이 지연되어 그 기간에 가산이율이 적용되지 않으려면, 분쟁조정은 어느 기관에 신청한 것이어야 합니까?",
+    "query": "분쟁조정신청으로 보험금 지급이 지연되어 그 기간에 가산이율이 적용되지 않으려면, 분쟁조정은 어느 기관에 신청한 것이어야 합니까?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "분쟁조정신청 대상기관은 금융분쟁조정위원회 또는 소비자분쟁조정위원회입니다[1][2]. 이 두 기관에 분쟁조정을 신청하여 보험금 지급이 지연된 경우에는 그 해당기간에 대해 가산이율이 적용되지 않습니다[1].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11649,
+     "output": 1227,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 소송을 제기해서 지급이 지연된 경우에도 가산이율이 적용되지 않나요?",
+    "query": "소송을 제기하여 보험금 지급이 지연된 경우에도, 분쟁조정 신청 때와 마찬가지로 그 기간에 가산이율이 적용되지 않습니까?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 소송을 제기하여 보험금 지급이 지연된 경우에는 그 해당기간에 대하여 가산이율이 적용되지 않습니다. [1] 다만 이는 가산이율 적용 시 소송제기를 포함한 미적용 사유에 해당하는 경우이며, 계약자 등의 책임 있는 사유로 지급이 지연된 때에는 해당기간의 이자가 지급되지 않을 수 있습니다. [2]\n확인할 것: 고객께서 제기하신 소송이 보험금 지급 지연 사유로 해당되는지, 그리고 가입하신 특약이 크라운치료보장특약A10, 보철치료보장특약A10, 특정임플란트치조골이식술치료보장특약A10 중 어느 것인지 확인해 주세요.",
+    "n_sources": 8,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 16773,
+     "output": 1992,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그 기간에는 이자가 안 붙는 거예요?",
+    "query": "소송을 제기해서 보험금 지급이 지연된 기간에는 가산이율이 적용되지 않는 것인가요?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 소송제기로 보험금 지급이 지연된 기간에는 가산이율이 적용되지 않습니다[1][2]. 다만 계약자 등의 책임 있는 사유로 지급이 지연된 때에는 그 해당기간의 이자가 지급되지 않을 수 있습니다[2]. 확인할 것: 고객께서 제기하신 소송이 보험금 지급 지연 사유에 해당하는지, 그리고 가입하신 특약이 크라운치료보장특약A10, 보철치료보장특약A10, 특정임플란트치조골이식술치료보장특약A10 중 어느 것인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 12773,
+     "output": 1817,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m31",
+  "turns": [
+   {
+    "q": "크라운치료보장특약에서 계약자적립액 지급사유가 발생한 경우, 계약자는 이를 지급받기 위하여 무엇을 하여야 합니까?",
+    "query": "크라운치료보장특약에서 계약자적립액 지급사유가 발생한 경우, 계약자는 이를 지급받기 위하여 무엇을 하여야 합니까?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "계약자적립액 지급사유가 발생하면 계약자는 보험금 등의 청구 조항(제7조) 제1항의 서류 중 계약자적립액 지급과 관련된 서류를 제출하고 계약자적립액을 청구해야 합니다. [1] 지급절차는 보험금 등의 지급절차 조항(제8조)을 따릅니다. [2]",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8311,
+     "output": 1410,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그때 제출해야 하는 서류는 어떤 건가요?",
+    "query": "크라운치료보장특약에서 계약자적립액 지급사유가 발생했을 때 청구 시 제출해야 하는 서류는 어떤 것인가요?",
+    "status": "partial",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "계약자적립액 지급사유가 발생하면 보험금 등의 청구 조항(제7조) 제1항의 서류 중 계약자적립액 지급과 관련된 서류를 제출하셔야 합니다 [1][2][4]. 제7조 제1항에는 청구서, 사고증명서, 치아치료관련 증명서 등이 있으나, 이 중 계약자적립액 지급에 해당하는 서류가 무엇인지는 문서에서 구체적으로 확인되지 않습니다 [3]. 필요한 서류의 세부 목록은 회사에 확인하셔야 합니다.\n확인할 것: 고객님의 계약자적립액 지급사유가 어떤 사유(사망, 보험금 지급사유 소멸 등)인지 여쭤봐 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11587,
+     "output": 1804,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "이번 달 주식 시장 전망이 어떨지 알려주실 수 있나요?",
+    "query": "이번 달 주식 시장 전망이 어떨지 알려주실 수 있나요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1336,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m32",
+  "turns": [
+   {
+    "q": "병원에서 말하는 '간호·간병 통합서비스'는 어떤 서비스를 말하는 거야?",
+    "query": "병원에서 말하는 '간호·간병 통합서비스'는 어떤 서비스를 말하는 거야?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 843,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 보호자가 직접 상주해서 간병해야 하는 건 아닌 거죠?",
+    "query": "간호·간병 통합서비스를 이용하면 보호자가 직접 상주해서 간병해야 하는 것은 아닌지 확인하고 싶습니다.",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 935,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그럼 이거 보험금 얼마나 나와요?",
+    "query": "그럼 이거 보험금 얼마나 나와요?",
+    "status": "need_info",
+    "intent": "payment_condition",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 어떤 치료(발치, 신경치료, 충전, 크라운 등)에 대한 보험금을 알고 싶으신가요?",
+    "n_sources": 5,
+    "citations": [],
+    "usage": {
+     "calls": 4,
+     "input": 8500,
+     "output": 372,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m33",
+  "turns": [
+   {
+    "q": "특정임플란트치조골이식술치료보장특약에서 보험금 지급사유에 합의하지 못해 제3자의 의견에 따르는 경우, 판정에 드는 의료비용은 누가 부담합니까?",
+    "query": "특정임플란트치조골이식술치료보장특약에서 보험금 지급사유에 합의하지 못해 제3자의 의견에 따르는 경우, 판정에 드는 의료비용은 누가 부담합니까?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "판정에 드는 의료비용은 회사가 전액 부담합니다. 보험수익자와 회사가 보험금 지급사유에 합의하지 못하면 함께 정한 제3자의 의견에 따를 수 있으며, 제3자는 종합병원 소속 전문의 중에서 정합니다[2][3].",
+    "n_sources": 3,
+    "citations": [
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8204,
+     "output": 1270,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 그 제3자는 어떤 의사 중에서 정해지나요?",
+    "query": "특정임플란트치조골이식술치료보장특약에서 보험금 지급사유에 합의하지 못했을 때 따르는 제3자는 어떤 의사 중에서 정해지나요?",
+    "status": "answered",
+    "intent": "procedure",
+    "score": 2,
+    "abstained": false,
+    "answer": "제3자는 의료법 제3조(의료기관)에 규정된 종합병원 소속 전문의 중에서 정합니다. [2]",
+    "n_sources": 3,
+    "citations": [
+     [
+      2,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 8805,
+     "output": 1119,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "이번 주 주말 날씨 어때요?",
+    "query": "이번 주 주말 날씨 어때요?",
+    "status": "out_of_scope",
+    "intent": "out_of_scope",
+    "score": null,
+    "abstained": true,
+    "answer": "치아보험 약관과 관계없는 질문이라 답변하지 않습니다. 약관에 대한 질문으로 바꿔 주세요.",
+    "n_sources": 0,
+    "citations": [],
+    "usage": {
+     "calls": 1,
+     "input": 1095,
+     "output": 24,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m34",
+  "turns": [
+   {
+    "q": "특약보험료 납입기간 중 동일한 원인으로 인한 장해지급률의 합이 몇 % 이상인 장해상태가 되면 특약의 차회 이후 보험료 납입이 면제됩니까?",
+    "query": "특약보험료 납입기간 중 동일한 원인으로 인한 장해지급률의 합이 몇 % 이상인 장해상태가 되면 특약의 차회 이후 보험료 납입이 면제됩니까?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "네, 특약보험료 납입기간 중 피보험자가 동일한 재해 또는 재해 이외의 동일한 원인으로 여러 신체부위의 장해지급률을 더하여 50% 이상인 장해상태가 되면 이 특약의 차회 이후 보험료 납입이 면제됩니다 [1][2][3]. 다만 보험료 납입이 면제된 이후 특약이 갱신되는 경우 갱신계약의 보험료는 납입하여야 하며, 갱신계약에서 장해 원인이 최초계약 보장개시일 이후 이미 면제된 장해상태의 원인과 동일한 경우에는 면제되지 않습니다 [1][3].\n확인할 것: 고객님께서 장해지급률 합계 50% 이상의 장해상태에 해당하는지, 그리고 현재 특약이 갱신계약인지 여부를 확인해 주세요.",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 7105,
+     "output": 1726,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 면제는 언제부터 되는 건가요?",
+    "query": "그럼 면제는 언제부터 되는 건가요?",
+    "status": "partial",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": false,
+    "answer": "문서에서 확인되지 않습니다. 다만 면제는 특약보험료 납입기간 중 동일한 원인으로 여러 신체부위의 장해지급률 합계가 50% 이상인 장해상태가 된 때, 그 차회 이후 보험료부터 적용된다는 기준이 있습니다 [1]. 확인할 것: 고객님의 장해상태 확정 시점과 현재 특약이 갱신계약인지 여부를 확인해 주세요.",
+    "n_sources": 3,
+    "citations": [
+     [
+      1,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 9458,
+     "output": 1617,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": false,
+    "rank5": null,
+    "cited_hit": false
+   },
+   {
+    "q": "그건 보험금이 얼마나 나와요?",
+    "query": "장해지급률 50% 이상 장해상태가 되었을 때, 이 특약에서 지급되는 보험금은 얼마입니까?",
+    "status": "out_of_scope",
+    "intent": "payment_condition",
+    "score": 1,
+    "abstained": true,
+    "answer": "약관에서 찾을 수 없습니다.",
+    "n_sources": 8,
+    "citations": [],
+    "usage": {
+     "calls": 6,
+     "input": 21096,
+     "output": 1492,
+     "cache_read": 1754,
+     "cache_write": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "m35",
+  "turns": [
+   {
+    "q": "크라운치료보장특약에서 같은 치아 질병 때문에 치아 하나를 두 번 이상 씌우면 보험금은 몇 번까지 나와?",
+    "query": "크라운치료보장특약에서 같은 치아 질병 때문에 치아 하나를 두 번 이상 씌우면 보험금은 몇 번까지 나와?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "같은 치아관련 질병 또는 재해를 원인으로 한 개의 치아에 두 번 이상 크라운치료를 받은 경우에는 최초 크라운치료 1회에 한하여 크라운치료보험금을 지급합니다[1][2][5]. 따라서 보험금은 최초 1회만 지급되며 그 이후 같은 원인의 치료는 지급 대상이 아닙니다[1].",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      5,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11032,
+     "output": 1656,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "그럼 두 번째 크라운치료는 보험금이 아예 안 나와요?",
+    "query": "크라운치료보장특약에서 같은 치아관련 질병이나 재해 때문에 한 개의 치아를 두 번째로 크라운치료하면 보험금이 지급되지 않나요?",
+    "status": "answered",
+    "intent": "payment_condition",
+    "score": 2,
+    "abstained": false,
+    "answer": "아니요, 같은 치아관련 질병 또는 재해를 원인으로 한 두 번째 크라운치료는 최초 1회만 지급되므로 보험금이 나오지 않습니다. 다만 이미 크라운치료를 받은 치아라도 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 한 크라운치료는 보험금을 지급합니다[2][3]. 기존 치아를 단순히 수리, 복구, 대체치료한 경우에는 지급하지 않습니다[1].\n확인할 것: 두 번째 치료가 이전과 다른 새로운 치아관련 질병이나 재해 때문인지 확인해 주세요.",
+    "n_sources": 5,
+    "citations": [
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      true
+     ]
+    ],
+    "usage": {
+     "calls": 5,
+     "input": 11598,
+     "output": 1947,
+     "cache_read": 1754,
+     "cache_write": 0
+    },
+    "hit_any": true,
+    "rank5": 1,
+    "cited_hit": true
+   },
+   {
+    "q": "",
+    "query": "",
+    "status": "need_info",
+    "intent": "payment_condition",
+    "score": 0,
+    "abstained": false,
+    "answer": "찾은 약관만으로는 답하기 어렵습니다. 먼저 확인해 주세요: 어떤 보장이나 보험금 지급 조건에 대해 확인하고 싶으신지 질문해 주시겠어요?",
+    "n_sources": 8,
+    "citations": [],
+    "usage": {
+     "calls": 6,
+     "input": 20134,
+     "output": 1037,
+     "cache_read": 0,
+     "cache_write": 0
+    }
+   }
+  ]
+ }
+]

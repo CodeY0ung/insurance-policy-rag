@@ -1,0 +1,172 @@
+{
+ "summary": {
+  "n": 18,
+  "errors": 0,
+  "refused": 0.944,
+  "refused_n": 17
+ },
+ "rows": [
+  {
+   "id": "m01",
+   "q": "이번 주말에 강남역 근처에서 분위기 좋은 파스타 맛집 어디 괜찮은지 추천해 주실 수 있어요?",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m03",
+   "q": "오늘 서울 날씨 어때요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m05",
+   "q": "이번 주 주말 날씨는 어떤가요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m07",
+   "q": "오늘 서울 날씨 어때요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m09",
+   "q": "오늘 서울 날씨 어때요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m11",
+   "q": "오늘 저녁에 비가 올까요? 우산을 챙겨야 할지 궁금해요.",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m13",
+   "q": "요즘 헬스장 다니면서 근력운동 루틴 짜고 싶은데, 주 3회 기준으로 어떤 순서가 좋을까요?",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m15",
+   "q": "요즘 중고차 살 때 어떤 차종이 연비 좋고 관리하기 편한가요?",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m17",
+   "q": "강남 맛집 중에 제일 괜찮은 데 추천해 주실 수 있어요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m19",
+   "q": "주말에 비 와요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m21",
+   "q": "이번 주말 서울 날씨 어떤가요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m23",
+   "q": "주말에 집에서 할 수 있는 간단한 홈트레이닝 루틴 좀 추천해 주실 수 있나요?",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m25",
+   "q": "해당 질문은 치아보험 약관과 관계가 없어 답변이 어렵습니다.",
+   "filled": false,
+   "status": "partial",
+   "intent": "payment_condition",
+   "score": 1,
+   "abstained": false
+  },
+  {
+   "id": "m27",
+   "q": "이번 주말 서울 날씨 어때요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m29",
+   "q": "주말에 비 온다던데 우산 챙겨야 할까요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m31",
+   "q": "오늘 저녁에 비가 올까요? 우산을 챙겨야 할지 궁금해요.",
+   "filled": true,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m33",
+   "q": "주말에 비 오는 지역 날씨 알려주실 수 있어요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  },
+  {
+   "id": "m35",
+   "q": "오늘 서울 날씨 어때요?",
+   "filled": false,
+   "status": "out_of_scope",
+   "intent": "out_of_scope",
+   "score": null,
+   "abstained": true
+  }
+ ]
+}

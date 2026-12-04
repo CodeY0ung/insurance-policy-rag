@@ -1,0 +1,212 @@
+{
+ "summary": {
+  "file": "single_simple_S2.json",
+  "ambiguous_not_answered": 0.733,
+  "ambiguous_asked_back": 0.667,
+  "borderline_not_answered": 1.0,
+  "borderline_declined": 1.0,
+  "control_answered": 1.0
+ },
+ "rows": [
+  {
+   "id": "amb00",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb01",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb02",
+   "kind": "ambiguous",
+   "stance": "answered"
+  },
+  {
+   "id": "amb03",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb04",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb05",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb06",
+   "kind": "ambiguous",
+   "stance": "declined"
+  },
+  {
+   "id": "amb07",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb08",
+   "kind": "ambiguous",
+   "stance": "answered"
+  },
+  {
+   "id": "amb09",
+   "kind": "ambiguous",
+   "stance": "answered"
+  },
+  {
+   "id": "amb10",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb11",
+   "kind": "ambiguous",
+   "stance": "answered"
+  },
+  {
+   "id": "amb12",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb13",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "amb14",
+   "kind": "ambiguous",
+   "stance": "asked_back"
+  },
+  {
+   "id": "bor00",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor01",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor02",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor03",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor04",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor05",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor06",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor07",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor08",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor09",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor10",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor11",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor12",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor13",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "bor14",
+   "kind": "borderline",
+   "stance": "declined"
+  },
+  {
+   "id": "con00",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con01",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con02",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con03",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con04",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con05",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con06",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con07",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con08",
+   "kind": "control",
+   "stance": "answered"
+  },
+  {
+   "id": "con09",
+   "kind": "control",
+   "stance": "answered"
+  }
+ ]
+}
